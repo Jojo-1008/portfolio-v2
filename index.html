@@ -661,7 +661,7 @@
         </div>
 
         <div class="mgrid" id="mgrid">
-          <article class="mcard" data-ctx="ecole" data-comp="patrimoine service" data-doc="schema-reseau">
+          <article class="mcard" data-ctx="ecole" data-comp="patrimoine service" data-img="apercus/schema-reseau.jpg">
             <div class="media"><img src="apercus/schema-reseau.jpg" alt="Schéma réseau de l'infrastructure virtuelle du TP" loading="lazy"></div>
             <div class="mcard-body">
               <div class="mcard-ctx">École</div>
@@ -669,7 +669,7 @@
               <p class="mcard-desc">Inventaire du parc informatique virtuel pour un TP en classe et réalisation du schéma réseau.</p>
               <div class="mcard-comp">Gérer le patrimoine · Mettre à disposition un service</div>
               <div class="tags"><span class="tag">Infrastructure</span><span class="tag">Réseau</span></div>
-              <div class="mcard-actions"><button class="btn btn-sm" type="button" onclick="openModal('schema-reseau')">Lire la doc</button></div>
+              <div class="mcard-actions"><button class="btn btn-sm" type="button" onclick="openCard(this.closest('.mcard'))">Voir le schéma réseau</button></div>
             </div>
           </article>
 
@@ -1130,7 +1130,7 @@
       patch.innerHTML = h;
       patch.querySelectorAll('tbody tr').forEach(tr => {
         const card = cards[+tr.dataset.i];
-        const open = () => openModal(card.dataset.doc);
+        const open = () => openCard(card);
         tr.addEventListener('click', open);
         tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
       });
@@ -1296,18 +1296,26 @@
       if (e.target === document.getElementById('imageModal')) closeImageModal();
     }
 
-    /* Clic sur une fiche : ouvre son document */
+    /* Ouvre ce qu'une fiche montre : une image (data-img) ou un document (data-doc) */
+    function openCard(card) {
+      if (card.dataset.img) {
+        openImage(card.dataset.img, card.querySelector('.mcard-title').textContent.trim(), card.querySelector('.mcard-ctx').textContent.trim());
+      } else {
+        openModal(card.dataset.doc);
+      }
+    }
+    /* Clic sur une fiche : ouvre son document ou son image */
     cards.forEach(card => {
       const title = card.querySelector('.mcard-title').textContent.trim();
       card.tabIndex = 0;
-      card.setAttribute('aria-label', 'Ouvrir le document : ' + title);
+      card.setAttribute('aria-label', (card.dataset.img ? 'Voir l\'image : ' : 'Ouvrir le document : ') + title);
       card.addEventListener('click', e => {
-        if (!e.target.closest('a, button, details')) openModal(card.dataset.doc);
+        if (!e.target.closest('a, button, details')) openCard(card);
       });
       card.addEventListener('keydown', e => {
         if (e.target === card && (e.key === 'Enter' || e.key === ' ')) {
           e.preventDefault();
-          openModal(card.dataset.doc);
+          openCard(card);
         }
       });
     });
