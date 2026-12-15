@@ -225,6 +225,7 @@
       background: var(--sheet); border: 1px solid var(--rule); color: var(--ink);
     }
     .chip:hover { border-color: var(--ink); }
+    .filters-help { color: var(--slate); font-size: .92rem; margin: -.4rem 0 1rem; }
     .chip.on { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
     .chip.empty { opacity: .45; }
     .chip .sw { width: 10px; height: 10px; border-radius: 2px; }
@@ -685,6 +686,8 @@
             <button class="chip" data-filter="comp" data-val="certif">Certification</button>
           </div>
         </div>
+
+        <p class="filters-help">Vous pouvez cocher plusieurs contextes et plusieurs compétences : une réalisation s'affiche si elle correspond à au moins un choix de chaque rangée.</p>
 
         <div class="view-bar">
           <p class="view-count" id="view-count" aria-live="polite"></p>
@@ -1178,12 +1181,14 @@
     /* ===== FILTRES DES RÉALISATIONS ===== */
     const cards = [...document.querySelectorAll('#mgrid .mcard')];
     const chips = [...document.querySelectorAll('.chip[data-filter]')];
-    const filters = { ctx: 'all', comp: 'all' };
+    /* Sélection multiple : un ensemble vide = « Tout ». Dans une rangée, une fiche est gardée si elle correspond à au moins une valeur cochée. */
+    const filters = { ctx: new Set(), comp: new Set() };
     let view = 'cards';
 
     function matches(card, ctx, comp) {
-      const okCtx = ctx === 'all' || card.dataset.ctx === ctx;
-      const okComp = comp === 'all' || card.dataset.comp.split(' ').includes(comp);
+      const okCtx = ctx.size === 0 || ctx.has(card.dataset.ctx);
+      const comps = card.dataset.comp.split(' ');
+      const okComp = comp.size === 0 || comps.some(c => comp.has(c));
       return okCtx && okComp;
     }
 
@@ -1244,8 +1249,10 @@
       document.getElementById('mgrid').hidden = view !== 'cards' || visible === 0;
       patch.hidden = view !== 'table' || visible === 0;
       document.getElementById('view-count').textContent = visible + (visible > 1 ? ' réalisations affichées' : ' réalisation affichée');
+      /* Compteur : nombre de fiches pour cette valeur seule, avec la sélection actuelle de l'autre rangée */
       chips.forEach(chip => {
-        const f = { ...filters, [chip.dataset.filter]: chip.dataset.val };
+        const one = chip.dataset.val === 'all' ? new Set() : new Set([chip.dataset.val]);
+        const f = { ...filters, [chip.dataset.filter]: one };
         const n = cards.filter(card => matches(card, f.ctx, f.comp)).length;
         chip.querySelector('.chip-count').textContent = n;
         chip.classList.toggle('empty', n === 0);
@@ -1256,10 +1263,15 @@
       chip.setAttribute('aria-pressed', chip.classList.contains('on'));
       chip.insertAdjacentHTML('beforeend', ' <span class="chip-count"></span>');
       chip.addEventListener('click', () => {
-        filters[chip.dataset.filter] = chip.dataset.val;
-        chips.filter(c => c.dataset.filter === chip.dataset.filter).forEach(c => {
-          c.classList.toggle('on', c === chip);
-          c.setAttribute('aria-pressed', c === chip);
+        const group = chip.dataset.filter;
+        const set = filters[group];
+        if (chip.dataset.val === 'all') set.clear();
+        else if (set.has(chip.dataset.val)) set.delete(chip.dataset.val);
+        else set.add(chip.dataset.val);
+        chips.filter(c => c.dataset.filter === group).forEach(c => {
+          const on = c.dataset.val === 'all' ? set.size === 0 : set.has(c.dataset.val);
+          c.classList.toggle('on', on);
+          c.setAttribute('aria-pressed', on);
         });
         applyFilters();
       });
