@@ -282,19 +282,29 @@
 
     .about { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 3rem; margin-top: 2rem; padding-top: 3.5rem; border-top: 1px solid var(--line-soft); }
     .about-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r); border: 1px solid var(--line); }
-    .about:not(:has(.about-photo img)) { grid-template-columns: 1fr; }
     .about-photo:not(:has(img)) { display: none; }
     .about-badge { margin-top: .9rem; font: 850 1.8rem/1 var(--display); font-stretch: 118%; text-transform: uppercase; color: var(--amber); }
     .about-badge small { display: block; font: 400 .85rem/1.4 var(--mono); color: var(--slate); text-transform: none; margin-top: .25rem; }
     .about-h { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 700; font-stretch: 100%; line-height: 1.15; max-width: 28ch; margin-bottom: 1.2rem; }
     .about-p { max-width: 60ch; color: var(--slate); }
-    .xp-title { font: 700 .95rem/1 var(--mono); color: var(--teal); margin: 2.4rem 0 .4rem; }
-    .xp { list-style: none; padding: 0; margin: 0; }
-    .xp li { display: grid; grid-template-columns: 1fr auto; gap: .25rem 2rem; padding: 1rem 0 1rem 1.1rem; border-bottom: 1px solid var(--line-soft); position: relative; }
-    .xp li::before { content: ''; position: absolute; left: 0; top: 1.35rem; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 10px var(--teal); }
+    .about:not(:has(.about-photo img)) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; }
+    .about:has(.about-photo img) { grid-template-columns: 220px minmax(0, 1fr) minmax(0, 1.05fr); }
+    /* Fenêtre « Expériences » */
+    .xp-panel { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--teal); border-radius: var(--r); overflow: hidden; }
+    .xp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.1rem 1.4rem; border-bottom: 1px solid var(--line); background: var(--panel2); }
+    .xp-title { font: 850 1.35rem/1 var(--display); font-stretch: 115%; text-transform: uppercase; margin: 0; }
+    .xp-count { font-size: .85rem; color: var(--dim); }
+    .xp { list-style: none; padding: .4rem 1.4rem .6rem 2.6rem; margin: 0; position: relative; }
+    .xp::before { content: ''; position: absolute; left: 1.55rem; top: 1.6rem; bottom: 1.9rem; width: 2px; background: var(--line); }
+    .xp li { display: grid; grid-template-columns: 1fr auto; gap: .25rem 1.5rem; padding: 1rem 0; border-bottom: 1px solid var(--line-soft); position: relative; }
+    .xp li:last-child { border-bottom: 0; }
+    .xp li::before { content: ''; position: absolute; left: calc(-1.05rem - 6px); top: 1.3rem; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--teal); }
+    .xp li.xp-now::before { background: var(--teal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--teal) 25%, transparent), 0 0 14px var(--teal); }
     .xp-name { font-weight: 700; }
-    .xp-meta { color: var(--slate); font-size: 1rem; }
-    .xp-period { font: 400 .88rem/1.6 var(--mono); color: var(--slate); text-align: right; white-space: nowrap; }
+    .xp-meta { color: var(--slate); font-size: .97rem; }
+    .xp-period { font: 400 .85rem/1.6 var(--mono); color: var(--slate); text-align: right; white-space: nowrap; }
+    .xp-now .xp-period { color: var(--teal); }
+    .xp-badge { display: inline-block; font-size: .72rem; font-weight: 700; color: #12161D; background: var(--teal); padding: .18rem .45rem; border-radius: 3px; margin-left: .4rem; vertical-align: .12em; }
 
     /* ===== Panneaux communs ===== */
     .projet, .ref-block, .doc, .tool, .src-list, .histo, .social, .patch, .lab-card, .vdoc, .mcard {
@@ -554,7 +564,7 @@
       .nav-contact-mobile { display: block; }
       .nav-links a.active::after { display: none; }
       .nav-contact { display: none; }
-      .hero, .sec-head, .about, .ref, .docs, .lab, .tools, .vdocs, .src-groups { grid-template-columns: 1fr; }
+      .hero, .sec-head, .about, .about:not(:has(.about-photo img)), .about:has(.about-photo img), .ref, .docs, .lab, .tools, .vdocs, .src-groups { grid-template-columns: 1fr; }
       .hero { min-height: 0; padding-top: 2rem; }
       .about-photo { max-width: 240px; }
       .social { grid-template-columns: 1fr; }
@@ -656,8 +666,13 @@
           <div>
             <h2 class="about-h">Je m'appelle Joshua Bernard, je suis actuellement étudiant à l'IPSSI SQY, grande école d'informatique.</h2>
             <p class="about-p">Actuellement en formation BTS SIO option SISR, je me suis spécialisé dans les solutions d'infrastructure, les systèmes et les réseaux. Je suis passionné d'informatique, d'automobile, de musique et d'escalade.</p>
-            <h3 class="xp-title">Expériences</h3>
-            <ul class="xp">
+          </div>
+          <aside class="xp-panel" aria-labelledby="xp-title">
+            <div class="xp-head">
+              <h3 class="xp-title" id="xp-title">Expériences</h3>
+              <span class="xp-count">4 étapes</span>
+            </div>
+            <ol class="xp">
               <li>
                 <div><div class="xp-name">Lycée privé Saint Vincent De Paul - Versailles</div><div class="xp-meta">Baccalauréat Technologique STD2A</div></div>
                 <div class="xp-period">Sept. 2022 — Juin. 2025</div>
@@ -670,8 +685,12 @@
                 <div><div class="xp-name">Prescom</div><div class="xp-meta">Technicien informatique · Stage BTS SIO SISR (deux sites)</div></div>
                 <div class="xp-period">Avr. 2026 — Juin 2026</div>
               </li>
-            </ul>
-          </div>
+              <li class="xp-now">
+                <div><div class="xp-name">Prescom <span class="xp-badge">En cours</span></div><div class="xp-meta">Technicien réseau · Alternance</div></div>
+                <div class="xp-period">Juil. 2026 — Juil. 2027</div>
+              </li>
+            </ol>
+          </aside>
         </div>
       </div>
     </section>
