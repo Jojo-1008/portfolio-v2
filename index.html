@@ -337,6 +337,40 @@
     .vdoc p { color: var(--slate); font-size: 1.02rem; }
     .vdoc-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: .6rem; }
 
+    /* Sources et historique de veille */
+    .vdocs { margin-bottom: 3.5rem; }
+    .src-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-bottom: 3.5rem; }
+    .src-group-name { font-weight: 700; margin-bottom: .6rem; }
+    .src-list { list-style: none; padding: 0; margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r); }
+    .src-list li { border-bottom: 1px solid var(--rule-soft); }
+    .src-list li:last-child { border-bottom: 0; }
+    .src { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; padding: .85rem 1.1rem; text-decoration: none; }
+    .src:hover { background: var(--paper); }
+    .src-name { font-weight: 700; }
+    .src-desc { grid-column: 1; color: var(--slate); font-size: .92rem; }
+    .src-url { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: .85rem; color: var(--pro); text-decoration: underline; text-underline-offset: 3px; }
+    .histo-head .sec-sub { margin: -.4rem 0 1.1rem; }
+    .histo-filters { margin-bottom: 1.5rem; }
+    .histo { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r); padding: .5rem 1.5rem 1rem; }
+    .histo-year { font: 800 1.6rem/1 var(--display); font-stretch: 75%; padding: 1.2rem 0 .6rem; border-bottom: 1.5px solid var(--ink); }
+    .histo-list { list-style: none; margin: 0; padding: 0; }
+    .histo-item { display: grid; grid-template-columns: 9rem minmax(0, 1fr) auto; gap: .3rem 1.25rem; padding: .85rem 0; border-bottom: 1px solid var(--rule-soft); align-items: start; }
+    .histo-list .histo-item:last-child { border-bottom: 0; }
+    .histo-date { font-variant-numeric: tabular-nums; color: var(--slate); font-size: .95rem; padding-top: .1rem; }
+    .histo-src { display: block; font-size: .88rem; color: var(--slate); }
+    .histo-title { font-weight: 700; line-height: 1.35; }
+    .histo-title a { text-underline-offset: 3px; }
+    .histo-note { margin: .3rem 0 0; font-size: .95rem; color: var(--slate); }
+    .histo-tag { font-size: .82rem; font-weight: 700; padding: .25rem .5rem; border-radius: 3px; white-space: nowrap; }
+    .tag-b { background: var(--certif-tint); color: var(--certif); }
+    .tag-o { background: var(--pro-tint); color: var(--pro); }
+    @media (max-width: 900px) { .src-groups { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
+      .histo { padding: .25rem 1rem .75rem; }
+      .histo-item { grid-template-columns: 1fr; gap: .2rem; }
+      .histo-tag { justify-self: start; }
+    }
+
     /* ===== Réseau ===== */
     .social { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1.5px solid var(--ink); border-radius: var(--r); background: var(--sheet); overflow: hidden; }
     .scard { display: block; padding: 1.5rem 1.6rem; text-decoration: none; border-right: 1px solid var(--rule); }
@@ -948,30 +982,6 @@
           </div>
         </div>
 
-        <h3 class="veille-label">Mes sources</h3>
-        <ul class="sources">
-          <li class="source">
-            <div><h4>YouTube — EGO</h4><p>Chaîne française de vulgarisation sur la culture numérique, le jeu vidéo et l'IA, avec des vidéos longues et documentées.</p></div>
-            <div class="source-ref"><small>Dernière vidéo · 19/11/2026</small>« Les IA d'OpenAI ont piraté OpenAI. Voilà comment. »</div>
-            <a href="https://www.youtube.com/watch?v=FHG4fO4wxi4" target="_blank" rel="noopener" class="link">Regarder</a>
-          </li>
-          <li class="source">
-            <div><h4>CERT-FR (ANSSI)</h4><p>Centre gouvernemental de veille, d'alerte et de réponse aux attaques informatiques, rattaché à l'ANSSI. Source officielle pour les alertes et les avis de sécurité.</p></div>
-            <div class="source-ref"><small>Dossier Black October</small>« CERTFR-2026-ALE-014 » — alerte sur les failles critiques PHP2Shell (21/10/2026)</div>
-            <a href="https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-014/" target="_blank" rel="noopener" class="link">Lire l'alerte</a>
-          </li>
-          <li class="source">
-            <div><h4>SFEIR — Article</h4><p>Analyse en français de PHP2Shell : comment l'IA a repéré la faille, et la course au correctif qui a suivi. Source principale de mon dossier cybersécurité.</p></div>
-            <div class="source-ref"><small>Dossier Black October</small>« PHP2Shell : l'IA a trouvé la faille avant les attaquants » (21/10/2026)</div>
-            <a href="https://www.sfeir.com/articles/php2shell-faille-php-ia-course-au-patch/" target="_blank" rel="noopener" class="link">Lire l'article</a>
-          </li>
-          <li class="source">
-            <div><h4>Journal du Geek — Article</h4><p>Article en français sur le CL1 de Cortical Labs, l'ordinateur à neurones humains qui a appris à jouer à Doom. Point de départ de mon dossier sur l'intelligence organoïde.</p></div>
-            <div class="source-ref"><small>Dossier organoïde</small>« Des neurones humains vivants ont appris à jouer à Doom » (04/03/2026)</div>
-            <a href="https://www.journaldugeek.com/2026/03/04/ordinateur-compose-neurones-jouer-doom/" target="_blank" rel="noopener" class="link">Lire l'article</a>
-          </li>
-        </ul>
-
         <h3 class="veille-label">Mes dossiers de veille</h3>
         <div class="vdocs">
           <article class="vdoc vdoc-red">
@@ -1006,6 +1016,90 @@
               </div>
             </div>
           </article>
+        </div>
+
+        <h3 class="veille-label">Mes sources</h3>
+        <div class="src-groups">
+          <div class="src-group">
+            <div class="src-group-name">Cybersécurité</div>
+            <ul class="src-list">
+              <li><a class="src" href="https://cert.cyber.gouv.fr/" target="_blank" rel="noopener"><span class="src-name">CERT-FR (ANSSI)</span><span class="src-desc">Alertes et avis de sécurité officiels</span><span class="src-url">cert.cyber.gouv.fr</span></a></li>
+              <li><a class="src" href="https://www.bleepingcomputer.com/" target="_blank" rel="noopener"><span class="src-name">BleepingComputer</span><span class="src-desc">Actualité cybersécurité</span><span class="src-url">bleepingcomputer.com</span></a></li>
+              <li><a class="src" href="https://thehackernews.com/" target="_blank" rel="noopener"><span class="src-name">The Hacker News</span><span class="src-desc">Actualité cybersécurité</span><span class="src-url">thehackernews.com</span></a></li>
+              <li><a class="src" href="https://www.securityweek.com/" target="_blank" rel="noopener"><span class="src-name">SecurityWeek</span><span class="src-desc">Actualité cybersécurité</span><span class="src-url">securityweek.com</span></a></li>
+              <li><a class="src" href="https://www.sfeir.com/" target="_blank" rel="noopener"><span class="src-name">SFEIR</span><span class="src-desc">Articles techniques</span><span class="src-url">sfeir.com</span></a></li>
+              <li><a class="src" href="https://www.lemondeinformatique.fr/" target="_blank" rel="noopener"><span class="src-name">Le Monde Informatique</span><span class="src-desc">Presse informatique</span><span class="src-url">lemondeinformatique.fr</span></a></li>
+            </ul>
+          </div>
+          <div class="src-group">
+            <div class="src-group-name">Biocomputing</div>
+            <ul class="src-list">
+              <li><a class="src" href="https://www.journaldugeek.com/" target="_blank" rel="noopener"><span class="src-name">Journal du Geek</span><span class="src-desc">Actualité tech et sciences</span><span class="src-url">journaldugeek.com</span></a></li>
+              <li><a class="src" href="https://www.futura-sciences.com/" target="_blank" rel="noopener"><span class="src-name">Futura Sciences</span><span class="src-desc">Actualité scientifique</span><span class="src-url">futura-sciences.com</span></a></li>
+              <li><a class="src" href="https://www.presse-citron.net/" target="_blank" rel="noopener"><span class="src-name">Presse-citron</span><span class="src-desc">Actualité tech</span><span class="src-url">presse-citron.net</span></a></li>
+            </ul>
+          </div>
+          <div class="src-group">
+            <div class="src-group-name">Vidéo</div>
+            <ul class="src-list">
+              <li><a class="src" href="https://www.youtube.com/@ego_one" target="_blank" rel="noopener"><span class="src-name">EGO</span><span class="src-desc">Chaîne YouTube de vulgarisation numérique</span><span class="src-url">youtube.com/@ego_one</span></a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="histo-head">
+          <h3 class="veille-label">Historique des articles</h3>
+          <p class="sec-sub">Tous les articles lus pour mes dossiers, du plus ancien au plus récent : ils montrent comment chaque sujet a évolué.</p>
+        </div>
+        <div class="chips histo-filters" role="group" aria-label="Filtrer l'historique par dossier">
+          <button class="chip on" type="button" data-histo="all" aria-pressed="true">Tous <span class="chip-count">31</span></button>
+          <button class="chip" type="button" data-histo="b" aria-pressed="false"><i class="sw" style="background:var(--certif)"></i>Black October <span class="chip-count">21</span></button>
+          <button class="chip" type="button" data-histo="o" aria-pressed="false"><i class="sw" style="background:var(--pro)"></i>Intelligence organoïde <span class="chip-count">10</span></button>
+        </div>
+        <div class="histo">
+            <h4 class="histo-year" data-year="2022">2022</h4>
+            <ol class="histo-list">
+              <li class="histo-item" data-dossier="o"><span class="histo-date">2022</span><div class="histo-main"><span class="histo-src">Daily Geek Show</span><span class="histo-title">Des cellules cérébrales apprennent Pong</span></div><span class="histo-tag tag-o">Intelligence organoïde</span></li>
+              <li class="histo-item" data-dossier="o"><span class="histo-date">13/10/2022</span><div class="histo-main"><span class="histo-src">Euronews</span><span class="histo-title">Des neurones en boîte ont appris à jouer à Pong</span></div><span class="histo-tag tag-o">Intelligence organoïde</span></li>
+            </ol>
+            <h4 class="histo-year" data-year="2024">2024</h4>
+            <ol class="histo-list">
+              <li class="histo-item" data-dossier="b"><span class="histo-date">30/10/2024</span><div class="histo-main"><span class="histo-src">La Presse</span><span class="histo-title">L&#x27;IA surpassera les humains en cyberattaque d&#x27;ici 2030</span></div><span class="histo-tag tag-b">Black October</span></li>
+            </ol>
+            <h4 class="histo-year" data-year="2025">2025</h4>
+            <ol class="histo-list">
+              <li class="histo-item" data-dossier="b"><span class="histo-date">2025</span><div class="histo-main"><span class="histo-src">Check Point</span><span class="histo-title">AI 2030: The Coming Era of Autonomous Cyber Crime</span></div><span class="histo-tag tag-b">Black October</span></li>
+              <li class="histo-item" data-dossier="o"><span class="histo-date">2025</span><div class="histo-main"><span class="histo-src">Le Monde Informatique</span><span class="histo-title">Un ordinateur biologique en mode as a service</span></div><span class="histo-tag tag-o">Intelligence organoïde</span></li>
+              <li class="histo-item" data-dossier="o"><span class="histo-date">12/03/2025</span><div class="histo-main"><span class="histo-src">Journal du Geek</span><span class="histo-title">Il y a des neurones humains dans cet ordinateur</span></div><span class="histo-tag tag-o">Intelligence organoïde</span></li>
+              <li class="histo-item" data-dossier="o"><span class="histo-date">Avril 2025</span><div class="histo-main"><span class="histo-src">Journal du Net</span><span class="histo-title">D&#x27;ici 2030, les data centers vont consommer autant que le Japon (rapport AIE)</span></div><span class="histo-tag tag-o">Intelligence organoïde</span></li>
+            </ol>
+            <h4 class="histo-year" data-year="2026">2026</h4>
+            <ol class="histo-list">
+              <li class="histo-item" data-dossier="o"><span class="histo-date">2026</span><div class="histo-main"><span class="histo-src">Presse-citron</span><span class="histo-title">200 000 neurones humains apprennent à jouer à un jeu</span></div><span class="histo-tag tag-o">Intelligence organoïde</span></li>
+              <li class="histo-item" data-dossier="o"><span class="histo-date">2026</span><div class="histo-main"><span class="histo-src">Nexi</span><span class="histo-title">Organoid Intelligence en 2026</span></div><span class="histo-tag tag-o">Intelligence organoïde</span></li>
+              <li class="histo-item" data-dossier="b"><span class="histo-date">2026</span><div class="histo-main"><span class="histo-src">Institut des sciences stratégiques</span><span class="histo-title">L&#x27;IA et les cyberconflits</span></div><span class="histo-tag tag-b">Black October</span></li>
+              <li class="histo-item" data-dossier="b"><span class="histo-date">Février 2026</span><div class="histo-main"><span class="histo-src">CADE</span><span class="histo-title">Second International AI Safety Report 2026</span></div><span class="histo-tag tag-b">Black October</span></li>
+              <li class="histo-item" data-dossier="o"><span class="histo-date">04/03/2026</span><div class="histo-main"><span class="histo-src">Journal du Geek</span><span class="histo-title"><a href="https://www.journaldugeek.com/2026/03/04/ordinateur-compose-neurones-jouer-doom/" target="_blank" rel="noopener">Des neurones humains vivants ont appris à jouer à Doom</a></span><p class="histo-note">Un développeur indépendant apprend Doom au CL1 en une semaine via l&#x27;API Python.</p></div><span class="histo-tag tag-o">Intelligence organoïde</span></li>
+              <li class="histo-item" data-dossier="o"><span class="histo-date">12/03/2026</span><div class="histo-main"><span class="histo-src">Healio</span><span class="histo-title">La FDA réduit les tests sur animaux</span></div><span class="histo-tag tag-o">Intelligence organoïde</span></li>
+              <li class="histo-item" data-dossier="b"><span class="histo-date">Avril 2026</span><div class="histo-main"><span class="histo-src">Tech Insider</span><span class="histo-title">Claude Mythos Preview et Project Glasswing</span></div><span class="histo-tag tag-b">Black October</span></li>
+              <li class="histo-item" data-dossier="b"><span class="histo-date">Juillet 2026</span><div class="histo-main"><span class="histo-src">Anthropic</span><span class="histo-title">Accès à Fable et Mythos</span></div><span class="histo-tag tag-b">Black October</span></li>
+              <li class="histo-item" data-dossier="b"><span class="histo-date">22/07/2026</span><div class="histo-main"><span class="histo-src">Quantic Avocats</span><span class="histo-title">IA Act : le calendrier des obligations haut risque reporté</span></div><span class="histo-tag tag-b">Black October</span></li>
+              <li class="histo-item" data-dossier="b"><span class="histo-date">10/08/2026</span><div class="histo-main"><span class="histo-src">NIS Solutions</span><span class="histo-title">France still has no NIS2 law</span></div><span class="histo-tag tag-b">Black October</span></li>
+              <li class="histo-item" data-dossier="o"><span class="histo-date">17/08/2026</span><div class="histo-main"><span class="histo-src">Tech Times</span><span class="histo-title">Premier rack de serveurs biologique à Singapour</span><p class="histo-note">Ouverture à Singapour du premier rack de serveurs biologique (20 CL1).</p></div><span class="histo-tag tag-o">Intelligence organoïde</span></li>
+              <li class="histo-item" data-dossier="b"><span class="histo-date">Septembre 2026</span><div class="histo-main"><span class="histo-src">Données personnelles</span><span class="histo-title">Omnibus IA : le nouveau calendrier de l&#x27;AI Act</span></div><span class="histo-tag tag-b">Black October</span></li>
+              <li class="histo-item" data-dossier="b"><span class="histo-date">12/10/2026</span><div class="histo-main"><span class="histo-src">Myra Security</span><span class="histo-title">NIS2 en France : où en est la loi Résilience</span></div><span class="histo-tag tag-b">Black October</span></li>
+              <li class="histo-item" data-dossier="b"><span class="histo-date">20 et 21/10/2026</span><div class="histo-main"><span class="histo-src">PHP</span><span class="histo-title">Annonces de sécurité 2026</span></div><span class="histo-tag tag-b">Black October</span></li>
+              <li class="histo-item" data-dossier="b"><span class="histo-date">21/10/2026</span><div class="histo-main"><span class="histo-src">CERT-FR</span><span class="histo-title"><a href="https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-014/" target="_blank" rel="noopener">Alerte CERTFR-2026-ALE-014</a></span></div><span class="histo-tag tag-b">Black October</span></li>
+              <li class="histo-item" data-dossier="b"><span class="histo-date">21/10/2026</span><div class="histo-main"><span class="histo-src">SFEIR</span><span class="histo-title"><a href="https://www.sfeir.com/articles/php2shell-faille-php-ia-course-au-patch/" target="_blank" rel="noopener">PHP2Shell : l&#x27;IA a trouvé la faille avant les attaquants</a></span><p class="histo-note">PHP publie les correctifs ; le CERT-FR publie son alerte ; des sites sont coupés par précaution.</p></div><span class="histo-tag tag-b">Black October</span></li>
+              <li class="histo-item" data-dossier="b"><span class="histo-date">22/10/2026</span><div class="histo-main"><span class="histo-src">ABC7 / CNN</span><span class="histo-title">Some websites shut down globally after AI finds critical PHP flaw</span></div><span class="histo-tag tag-b">Black October</span></li>
+              <li class="histo-item" data-dossier="b"><span class="histo-date">23/10/2026</span><div class="histo-main"><span class="histo-src">CNBC</span><span class="histo-title">AI&#x27;s &#x27;Black October&#x27;: Critical PHP flaws set off global security scramble</span><p class="histo-note">La presse américaine popularise le nom « Black October » ; la CISA publie une règle de détection.</p></div><span class="histo-tag tag-b">Black October</span></li>
+              <li class="histo-item" data-dossier="b"><span class="histo-date">24/10/2026</span><div class="histo-main"><span class="histo-src">KuCoin News</span><span class="histo-title">Le piratage piloté par l&#x27;IA révèle des failles critiques dans PHP</span></div><span class="histo-tag tag-b">Black October</span></li>
+              <li class="histo-item" data-dossier="b"><span class="histo-date">26/10/2026</span><div class="histo-main"><span class="histo-src">SecurityWeek</span><span class="histo-title">PHP2Shell : exploitation réussie</span></div><span class="histo-tag tag-b">Black October</span></li>
+              <li class="histo-item" data-dossier="b"><span class="histo-date">26/10/2026</span><div class="histo-main"><span class="histo-src">IT Jungle</span><span class="histo-title">Critical PHP2Shell Security Vulns Evoke &#x27;Black October&#x27;</span></div><span class="histo-tag tag-b">Black October</span></li>
+              <li class="histo-item" data-dossier="b"><span class="histo-date">27/10/2026</span><div class="histo-main"><span class="histo-src">BleepingComputer</span><span class="histo-title">CISA confirme l&#x27;exploitation de PHP2Shell</span></div><span class="histo-tag tag-b">Black October</span></li>
+              <li class="histo-item" data-dossier="b"><span class="histo-date">27/10/2026</span><div class="histo-main"><span class="histo-src">SecurityOnline</span><span class="histo-title">PHP2Shell ajouté au catalogue KEV</span></div><span class="histo-tag tag-b">Black October</span></li>
+              <li class="histo-item" data-dossier="b"><span class="histo-date">19/11/2026</span><div class="histo-main"><span class="histo-src">EGO (YouTube)</span><span class="histo-title"><a href="https://www.youtube.com/watch?v=FHG4fO4wxi4" target="_blank" rel="noopener">Les IA d&#x27;OpenAI ont piraté OpenAI. Voilà comment.</a></span></div><span class="histo-tag tag-b">Black October</span></li>
+            </ol>
         </div>
       </div>
     </section>
@@ -1083,7 +1177,7 @@
   <script>
     /* ===== FILTRES DES RÉALISATIONS ===== */
     const cards = [...document.querySelectorAll('#mgrid .mcard')];
-    const chips = [...document.querySelectorAll('.chip')];
+    const chips = [...document.querySelectorAll('.chip[data-filter]')];
     const filters = { ctx: 'all', comp: 'all' };
     let view = 'cards';
 
@@ -1178,6 +1272,19 @@
       });
     });
     applyFilters();
+
+    /* ===== HISTORIQUE DE VEILLE : filtre par dossier ===== */
+    const histoChips = [...document.querySelectorAll('[data-histo]')];
+    histoChips.forEach(chip => chip.addEventListener('click', () => {
+      const v = chip.dataset.histo;
+      histoChips.forEach(c => { c.classList.toggle('on', c === chip); c.setAttribute('aria-pressed', c === chip); });
+      document.querySelectorAll('.histo-item').forEach(li => { li.hidden = v !== 'all' && li.dataset.dossier !== v; });
+      document.querySelectorAll('.histo-year').forEach(h => {
+        const list = h.nextElementSibling;
+        const any = [...list.children].some(li => !li.hidden);
+        h.hidden = !any; list.hidden = !any;
+      });
+    }));
 
     /* ===== MENU MOBILE ===== */
     const nav = document.getElementById('nav');
