@@ -1579,6 +1579,38 @@
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
+    /* ===== TITRES QUI SE DÉCODENT à l'arrivée (repris du design « rétro réactif ») =====
+       Les lettres défilent au hasard puis se fixent de gauche à droite sur le vrai texte. */
+    {
+      const GL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&/<>';
+      const scramble = (el, dur = 700) => {
+        if (reduceMotion || el.__sc) return;
+        el.__sc = true;
+        const nodes = [];
+        const walk = n => n.nodeType === 3 ? (n.textContent.trim() && nodes.push([n, n.textContent])) : n.childNodes.forEach(walk);
+        walk(el);
+        /* Les lecteurs d'écran lisent le vrai titre pendant l'animation */
+        if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', nodes.map(([, t]) => t.trim()).join(' '));
+        const t0 = performance.now();
+        (function step(now) {
+          const k = Math.min(1, (now - t0) / dur);
+          nodes.forEach(([n, txt]) => {
+            const cut = Math.floor(txt.length * k);
+            n.textContent = txt.slice(0, cut) + [...txt.slice(cut)].map(ch => /\s/.test(ch) ? ch : GL[(Math.random() * GL.length) | 0]).join('');
+          });
+          if (k < 1) requestAnimationFrame(step);
+          else { nodes.forEach(([n, txt]) => n.textContent = txt); el.__sc = false; }
+        })(t0);
+      };
+      const titleObs = new IntersectionObserver(entries => entries.forEach(en => {
+        if (en.isIntersecting) { scramble(en.target); titleObs.unobserve(en.target); }
+      }), { threshold: .6 });
+      document.querySelectorAll('.sec-title').forEach(el => titleObs.observe(el));
+      /* Le nom de l'accueil se décode dès l'ouverture de la page */
+      const heroName = document.querySelector('.hero-name');
+      if (heroName) setTimeout(() => scramble(heroName, 900), 250);
+    }
+
     /* ===== BANDES DE L'ACCUEIL : léger décalage selon la souris ===== */
     {
       const bands = document.getElementById('bands');
