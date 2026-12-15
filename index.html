@@ -570,6 +570,19 @@
       background-size: 100% 6px, 82% 6px, 64% 6px;
     }
 
+    /* ===== Indicateur de progression en bas à gauche (repris du design « rétro réactif ») ===== */
+    .hud {
+      position: fixed; left: 1.2rem; bottom: 1.1rem; z-index: 60; display: flex; align-items: center; gap: .7rem;
+      font: 400 .8rem/1 var(--mono); color: var(--slate);
+      background: rgba(18, 22, 29, .9); border: 1px solid var(--line); border-left: 4px solid var(--glow);
+      padding: .5rem .75rem .5rem .6rem; border-radius: 6px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      transition: border-color .8s ease;
+    }
+    .hud b { background: var(--glow); color: #12161D; padding: .2rem .4rem; border-radius: 3px; transition: background .8s ease; }
+    #hud-name { color: var(--ink); font-family: var(--body); font-weight: 700; font-size: .85rem; }
+    #hud-pct { color: var(--glow); font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: right; transition: color .8s ease; }
+    @media (max-width: 900px), (hover: none) { .hud { display: none; } }
+
     /* ===== Fenêtres (PDF / image) ===== */
     .modal-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(8, 10, 14, .8); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 1.5rem; }
     .modal-overlay.open { display: flex; }
@@ -655,6 +668,7 @@
 
 <body>
   <div class="bg" aria-hidden="true"><canvas id="topo"></canvas><div class="bg-glow g1"></div><div class="bg-glow g2"></div><div class="bg-scan"></div></div>
+  <div class="hud" aria-hidden="true"><b id="hud-num">01/08</b><span id="hud-name">Accueil</span><span id="hud-pct">0 %</span></div>
 
   <header class="topbar">
     <nav class="wrap" id="nav" aria-label="Navigation principale">
@@ -1586,6 +1600,29 @@
     };
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+
+    /* ===== INDICATEUR EN BAS À GAUCHE : section affichée et avancement dans la page ===== */
+    {
+      const names = { accueil: 'Accueil', projet: 'Projet pro', referentiel: 'Référentiel', synthese: 'CV & synthèse', realisations: 'Réalisations', lab: 'Lab personnel', veille: 'Veille', social: 'Réseau' };
+      const num = document.getElementById('hud-num'), name = document.getElementById('hud-name'), pct = document.getElementById('hud-pct');
+      const total = String(sections.length).padStart(2, '0');
+      let current = '';
+      const updateHud = () => {
+        let i = 0;
+        sections.forEach((sec, k) => { if (sec.getBoundingClientRect().top < innerHeight * .4) i = k; });
+        const sec = sections[i];
+        if (sec.id !== current) {
+          current = sec.id;
+          num.textContent = String(i + 1).padStart(2, '0') + '/' + total;
+          name.textContent = names[sec.id] || sec.id;
+        }
+        const max = document.documentElement.scrollHeight - innerHeight;
+        pct.textContent = Math.round(max > 0 ? scrollY / max * 100 : 0) + ' %';
+      };
+      addEventListener('scroll', updateHud, { passive: true });
+      addEventListener('resize', updateHud);
+      updateHud();
+    }
 
     /* ===== FOND : courbes de niveau qui dérivent (repris du design « rétro réactif ») =====
        La courbe principale prend la couleur de la section affichée, comme le halo.
