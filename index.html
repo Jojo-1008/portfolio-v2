@@ -134,15 +134,7 @@
 
     /* ===== Fond animé : grille, halos de la couleur de la section, trame d'écran ===== */
     .bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-    .bg-grid {
-      position: absolute; inset: -80px;
-      background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 85%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 85%);
-      animation: grid-drift 40s linear infinite;
-    }
-    @keyframes grid-drift { to { transform: translate(56px, 56px); } }
+    #topo { position: absolute; inset: 0; width: 100%; height: 100%; }
     .bg-glow { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(110px); opacity: .16; background: var(--glow); transition: background 1.2s ease; }
     .bg-glow.g1 { top: -25vmax; right: -18vmax; animation: float1 26s ease-in-out infinite alternate; }
     .bg-glow.g2 { bottom: -30vmax; left: -22vmax; opacity: .10; animation: float2 32s ease-in-out infinite alternate; }
@@ -646,7 +638,7 @@
 </head>
 
 <body>
-  <div class="bg" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow g1"></div><div class="bg-glow g2"></div><div class="bg-scan"></div></div>
+  <div class="bg" aria-hidden="true"><canvas id="topo"></canvas><div class="bg-glow g1"></div><div class="bg-glow g2"></div><div class="bg-scan"></div></div>
 
   <header class="topbar">
     <nav class="wrap" id="nav" aria-label="Navigation principale">
@@ -1578,6 +1570,84 @@
     };
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+
+    /* ===== FOND : courbes de niveau qui dérivent (repris du design « rétro réactif ») =====
+       La courbe principale prend la couleur de la section affichée, comme le halo.
+       La souris déforme les courbes sans rien afficher. */
+    {
+      const cv = document.getElementById('topo');
+      const c = cv.getContext('2d');
+      const P = new Uint8Array(512);
+      { const perm = [...Array(256).keys()].sort(() => Math.random() - .5); for (let i = 0; i < 512; i++) P[i] = perm[i & 255]; }
+      const fade = t => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t;
+      const hsh = (x, y) => P[(P[x & 255] + y) & 255] / 255;
+      const noise = (x, y) => {
+        const xi = Math.floor(x), yi = Math.floor(y), u = fade(x - xi), v = fade(y - yi);
+        return lerp(lerp(hsh(xi, yi), hsh(xi + 1, yi), u), lerp(hsh(xi, yi + 1), hsh(xi + 1, yi + 1), u), v);
+      };
+      const field = (x, y, t) => noise(x * .9 + t, y * .9) * .65 + noise(x * 2.1 - t * .6, y * 2.1 + 3) * .35;
+      const LEVELS = [.3, .38, .46, .54, .62, .7];
+      let S = 14, W = 0, H = 0, cols = 0, rows = 0, vals, t = 0, last = 0, running = false;
+      let mx = -9999, my = -9999, ex = -9999, ey = -9999;
+      /* Couleur actuelle et couleur visée (celle de la section), en RVB */
+      const toRGB = str => { c.fillStyle = '#000'; c.fillStyle = str; const h = c.fillStyle; return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); };
+      let col = toRGB(getComputedStyle(root).getPropertyValue('--glow').trim() || '#F5A623'), target = col.slice();
+      function size() {
+        const d = Math.min(devicePixelRatio || 1, 2);
+        W = innerWidth; H = innerHeight; S = W < 700 ? 18 : 14;
+        cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0);
+        cols = Math.ceil(W / S) + 1; rows = Math.ceil(H / S) + 1; vals = new Float32Array(cols * rows);
+      }
+      function render() {
+        target = toRGB(getComputedStyle(root).getPropertyValue('--glow').trim() || '#F5A623');
+        col = col.map((v, i) => v + (target[i] - v) * .06);
+        if (mx > -9000) { if (ex < -9000) { ex = mx; ey = my; } ex += (mx - ex) * .12; ey += (my - ey) * .12; }
+        for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+          const X = i * S, Y = j * S;
+          let v = field(X / 260, Y / 260, t);
+          if (ex > -9000) { const dx = X - ex, dy = Y - ey; v += .2 * Math.exp(-(dx * dx + dy * dy) / 16200); }
+          vals[j * cols + i] = v;
+        }
+        c.clearRect(0, 0, W, H);
+        const [r, g, b] = col.map(Math.round);
+        LEVELS.forEach((lv, li) => {
+          c.beginPath();
+          for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
+            const a = vals[j * cols + i], bb = vals[j * cols + i + 1], d = vals[(j + 1) * cols + i], e = vals[(j + 1) * cols + i + 1];
+            const x = i * S, y = j * S, pts = [];
+            if ((a < lv) !== (bb < lv)) pts.push([x + S * (lv - a) / (bb - a), y]);
+            if ((bb < lv) !== (e < lv)) pts.push([x + S, y + S * (lv - bb) / (e - bb)]);
+            if ((d < lv) !== (e < lv)) pts.push([x + S * (lv - d) / (e - d), y + S]);
+            if ((a < lv) !== (d < lv)) pts.push([x, y + S * (lv - a) / (d - a)]);
+            if (pts.length >= 2) {
+              c.moveTo(pts[0][0], pts[0][1]); c.lineTo(pts[1][0], pts[1][1]);
+              if (pts.length === 4) { c.moveTo(pts[2][0], pts[2][1]); c.lineTo(pts[3][0], pts[3][1]); }
+            }
+          }
+          c.strokeStyle = li === 3 ? `rgba(${r},${g},${b},.42)` : li === 5 ? `rgba(${r},${g},${b},.18)` : 'rgba(236,239,243,.07)';
+          c.lineWidth = li === 3 ? 1.3 : 1;
+          c.stroke();
+        });
+      }
+      function loop(now) {
+        if (!running) return;
+        requestAnimationFrame(loop);
+        if (now - last < 33) return;
+        last = now; t += .004;
+        render();
+      }
+      const update = () => {
+        const should = !document.hidden && !reduceMotion;
+        if (should && !running) { running = true; requestAnimationFrame(loop); }
+        if (!should) running = false;
+      };
+      if (window.matchMedia('(pointer: fine)').matches) addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+      addEventListener('resize', () => { size(); render(); });
+      document.addEventListener('visibilitychange', update);
+      size(); render(); update();
+      /* Sans animation : le dessin suit quand même la couleur de la section */
+      if (reduceMotion) new MutationObserver(() => { col = toRGB(getComputedStyle(root).getPropertyValue('--glow').trim()); render(); }).observe(root, { attributes: true, attributeFilter: ['style'] });
+    }
 
     /* ===== TITRES QUI SE DÉCODENT à l'arrivée (repris du design « rétro réactif ») =====
        Les lettres défilent au hasard puis se fixent de gauche à droite sur le vrai texte. */
