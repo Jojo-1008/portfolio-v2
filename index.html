@@ -244,6 +244,7 @@
 
     .about { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 3rem; margin-top: 2rem; padding-top: 3.5rem; border-top: 1px solid var(--line-soft); }
     .about-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r); border: 1px solid var(--line); }
+    .about-photo:not(:has(img)) .about-badge { margin-top: 0; font-size: clamp(3rem, 6vw, 4.5rem); }
     .about-badge { margin-top: .9rem; font: 850 1.8rem/1 var(--display); font-stretch: 118%; text-transform: uppercase; color: var(--amber); }
     .about-badge small { display: block; font: 400 .85rem/1.4 var(--mono); color: var(--slate); text-transform: none; margin-top: .25rem; }
     .about-h { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 700; font-stretch: 100%; line-height: 1.15; max-width: 28ch; margin-bottom: 1.2rem; }
@@ -605,7 +606,8 @@
 
         <div class="about">
           <div class="about-photo">
-            <img src="images/photo-profil.webp" alt="Photo de Joshua Bernard" loading="lazy">
+            <!-- Photo de profil retirée pour le moment. Pour en remettre une : déposer le fichier dans images/ puis décommenter la ligne suivante.
+            <img src="images/photo-profil.webp" alt="Photo de Joshua Bernard" loading="lazy"> -->
             <div class="about-badge">2 ans<small>de formation</small></div>
           </div>
           <div>
