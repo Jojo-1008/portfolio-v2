@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joshua Bernard — Portfolio BTS SIO SISR</title>
+  <meta name="description"
+    content="Portfolio de Joshua Bernard, étudiant en BTS SIO option SISR à l'IPSSI SQY : réalisations en systèmes, réseaux et cybersécurité, certifications ANSSI et CNIL, veille technologique." />
+  <meta name="author" content="Joshua Bernard" />
+  <meta name="theme-color" content="#EEF1F3" />
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2318212B'/%3E%3Crect x='5' y='8' width='4' height='8' rx='1' fill='%231F5FBF'/%3E%3Crect x='10' y='8' width='4' height='8' rx='1' fill='%23E0AD1F'/%3E%3Crect x='15' y='8' width='4' height='8' rx='1' fill='%232F7D4E'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="Joshua Bernard — Portfolio BTS SIO SISR" />
+  <meta property="og:description"
+    content="Systèmes, réseaux et cybersécurité : mes réalisations, certifications et dossiers de veille technologique." />
+  <meta property="og:image" content="apercus/lab-infra.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    /* ===== Polices hébergées localement (aucune requête vers un service tiers) ===== */
+    @font-face {
+      font-family: 'Archivo';
+      src: url('fonts/archivo-latin-wdth-normal.woff2') format('woff2-variations');
+      font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('fonts/archivo-latin-ext-wdth-normal.woff2') format('woff2-variations');
+      font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Atkinson Hyperlegible';
+      src: url('fonts/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2');
+      font-weight: 400; font-style: normal; font-display: swap;
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Atkinson Hyperlegible';
+      src: url('fonts/atkinson-hyperlegible-latin-400-italic.woff2') format('woff2');
+      font-weight: 400; font-style: italic; font-display: swap;
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F;
+    }
+    @font-face {
+      font-family: 'Atkinson Hyperlegible';
+      src: url('fonts/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2');
+      font-weight: 700; font-style: normal; font-display: swap;
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Atkinson Hyperlegible';
+      src: url('fonts/atkinson-hyperlegible-latin-ext-400-normal.woff2') format('woff2');
+      font-weight: 400; font-display: swap;
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Atkinson Hyperlegible';
+      src: url('fonts/atkinson-hyperlegible-latin-ext-700-normal.woff2') format('woff2');
+      font-weight: 700; font-display: swap;
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+
+    /* ===== Jetons de design =====
+       Couleurs de contexte = couleurs de câbles de brassage :
+       bleu = Pro, jaune = École, vert = Perso, violet = E6, rouge = Certifications */
+    :root {
+      --paper: #EEF1F3;
+      --sheet: #FFFFFF;
+      --ink: #18212B;
+      --slate: #4E5A68;
+      --rule: #C8D0D7;
+      --rule-soft: #DDE3E8;
+      --pro: #1F5FBF;
+      --pro-tint: #E3ECF9;
+      --ecole: #8A6000;
+      --ecole-swatch: #E0AD1F;
+      --ecole-tint: #FBF1D2;
+      --perso: #2F7D4E;
+      --perso-tint: #E1F0E6;
+      --e6: #6A4BA3;
+      --e6-tint: #ECE6F6;
+      --certif: #B23A30;
+      --certif-tint: #F7E3E1;
+      --display: 'Archivo', 'Arial Narrow', sans-serif;
+      --body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+      --wrap: 1160px;
+      --r: 6px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: var(--body); font-size: 1.125rem; line-height: 1.55;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    p { margin: 0 0 1em; }
+    h1, h2, h3, h4 { font-family: var(--display); font-stretch: 80%; margin: 0; line-height: 1.05; letter-spacing: -0.01em; }
+    :focus-visible { outline: 3px solid var(--pro); outline-offset: 3px; border-radius: 2px; }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 2rem; }
+    .muted { color: var(--slate); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* ===== Boutons ===== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      font: 700 1rem/1 var(--body); padding: .8rem 1.15rem; border-radius: var(--r);
+      text-decoration: none; cursor: pointer; border: 1.5px solid var(--ink);
+      background: var(--sheet); color: var(--ink);
+    }
+    .btn:hover { background: var(--ink); color: var(--sheet); }
+    .btn-solid { background: var(--ink); color: var(--sheet); }
+    .btn-solid:hover { background: var(--pro); border-color: var(--pro); }
+    .btn-sm { font-size: .9rem; padding: .55rem .85rem; }
+
+    /* ===== En-tête ===== */
+    .topbar { position: sticky; top: 0; z-index: 50; background: rgba(238, 241, 243, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+    .topbar .wrap { display: flex; align-items: center; gap: 1.5rem; height: 64px; }
+    .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; font: 800 1.15rem/1 var(--display); font-stretch: 75%; }
+    .brand-ports { display: inline-flex; gap: 3px; }
+    .brand-ports i { width: 6px; height: 16px; border-radius: 1.5px; display: block; }
+    .nav-links { display: flex; gap: .2rem; margin-left: auto; list-style: none; padding: 0; margin-top: 0; margin-bottom: 0; }
+    .nav-links a { text-decoration: none; font-size: .95rem; padding: .45rem .6rem; border-radius: var(--r); color: var(--slate); }
+    .nav-links a:hover { color: var(--ink); background: var(--sheet); }
+    .nav-contact { margin-left: .5rem; }
+    .nav-toggle { display: none; margin-left: auto; background: none; border: 1.5px solid var(--ink); border-radius: var(--r); width: 44px; height: 40px; cursor: pointer; }
+    .nav-toggle span { display: block; width: 18px; height: 2px; background: var(--ink); margin: 4px auto; }
+
+    /* ===== Sections ===== */
+    section { padding: 5.5rem 0; border-top: 1px solid var(--rule); }
+    section#accueil { border-top: 0; padding-top: 3.5rem; }
+    .sec-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2rem 3rem; align-items: end; margin-bottom: 2.75rem; }
+    .sec-title { font-size: clamp(2.6rem, 5.5vw, 4.25rem); font-weight: 800; }
+    .sec-kicker { display: block; font: 600 1rem/1.3 var(--body); color: var(--slate); margin-bottom: .6rem; letter-spacing: 0; }
+    .sec-sub { color: var(--slate); max-width: 58ch; margin: 0; }
+
+    /* ===== Accueil ===== */
+    .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; align-items: stretch; }
+    .hero-main { display: flex; flex-direction: column; justify-content: center; padding: 2rem 0; }
+    .hero-option { font-weight: 700; color: var(--pro); margin: 0 0 1rem; }
+    .hero-name { font-size: clamp(4rem, 11vw, 8.5rem); font-weight: 850; font-stretch: 68%; line-height: .88; letter-spacing: -0.02em; text-transform: uppercase; }
+    .hero-name span { display: block; }
+    .hero-sub { font-size: 1.3rem; max-width: 32ch; margin: 1.6rem 0 2rem; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+    /* Fiche candidat : reprend la forme du cartouche officiel */
+    .fiche { background: var(--sheet); border: 1.5px solid var(--ink); border-radius: var(--r); align-self: center; }
+    .fiche-head { display: flex; justify-content: space-between; align-items: center; padding: .85rem 1.1rem; border-bottom: 1.5px solid var(--ink); font: 800 1.05rem/1 var(--display); font-stretch: 80%; }
+    .fiche-ports { display: inline-flex; gap: 4px; }
+    .fiche-ports i { width: 10px; height: 10px; border-radius: 2px; display: block; }
+    .fiche dl { margin: 0; }
+    .fiche-row { display: grid; grid-template-columns: 9.5rem 1fr; border-bottom: 1px solid var(--rule-soft); }
+    .fiche-row:last-child { border-bottom: 0; }
+    .fiche dt { padding: .75rem 1.1rem; color: var(--slate); font-size: .95rem; border-right: 1px solid var(--rule-soft); }
+    .fiche dd { margin: 0; padding: .75rem 1.1rem; font-weight: 700; font-size: 1rem; line-height: 1.35; }
+    .fiche dd small { display: block; font-weight: 400; color: var(--slate); font-size: .9rem; }
+
+    .about { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 3rem; margin-top: 5rem; padding-top: 3rem; border-top: 1px solid var(--rule); }
+    .about-photo { position: relative; }
+    .about-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r); border: 1.5px solid var(--ink); }
+    .about-badge { margin-top: .75rem; font: 800 1.6rem/1 var(--display); font-stretch: 75%; }
+    .about-badge small { display: block; font: 400 .95rem/1.3 var(--body); color: var(--slate); }
+    .about-h { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 700; line-height: 1.1; max-width: 26ch; margin-bottom: 1.2rem; }
+    .about-p { max-width: 60ch; }
+    .xp-title { font: 800 1.35rem/1 var(--display); font-stretch: 80%; margin: 2.4rem 0 .4rem; }
+    .xp { list-style: none; padding: 0; margin: 0; }
+    .xp li { display: grid; grid-template-columns: 1fr auto; gap: .25rem 2rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+    .xp-name { font-weight: 700; }
+    .xp-meta { color: var(--slate); font-size: 1rem; }
+    .xp-period { font-variant-numeric: tabular-nums; color: var(--slate); font-size: 1rem; text-align: right; white-space: nowrap; }
+
+    /* ===== Projet pro ===== */
+    .projet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r); }
+    .projet-col { padding: 1.75rem; border-right: 1px solid var(--rule); }
+    .projet-col:last-child { border-right: 0; }
+    .projet-col h3 { font-size: 1.6rem; font-weight: 800; margin-bottom: .3rem; }
+    .projet-col .when { color: var(--slate); font-size: .95rem; margin-bottom: 1.4rem; display: block; }
+    .projet-item { padding: 1rem 0; border-top: 1px solid var(--rule-soft); }
+    .projet-item h4 { font: 700 1.05rem/1.3 var(--body); margin-bottom: .35rem; }
+    .projet-item p { color: var(--slate); font-size: 1rem; margin: 0; }
+    .date-tag { display: inline-block; font-size: .85rem; font-weight: 700; color: var(--certif); margin-left: .35rem; }
+    .projet-next { display: flex; flex-direction: column; justify-content: flex-end; background: var(--ink); color: var(--sheet); border-radius: 0 var(--r) var(--r) 0; }
+    .projet-next h3 { color: var(--sheet); }
+    .projet-next p { color: #C5CED8; margin: 0; }
+
+    /* ===== Référentiel ===== */
+    .ref { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; }
+    .ref-block { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r); padding: 1.6rem 1.75rem; }
+    .ref-block h3 { font-size: 1.55rem; font-weight: 800; }
+    .ref-block .bloc { color: var(--slate); font-size: .95rem; display: block; margin: .25rem 0 1rem; }
+    .ref-block ul { margin: 0; padding: 0; list-style: none; }
+    .ref-block li { padding: .65rem 0 .65rem 1.6rem; border-top: 1px solid var(--rule-soft); position: relative; font-size: 1.02rem; }
+    .ref-block li::before { content: ''; position: absolute; left: 0; top: 1.05rem; width: 10px; height: 10px; border-radius: 2px; background: var(--ink); }
+    .ref-group { margin: 2.5rem 0 1rem; font: 800 1.3rem/1 var(--display); font-stretch: 80%; }
+    .ref-block.option { border: 1.5px solid var(--pro); }
+    .ref-block.option li::before { background: var(--pro); }
+    .ref-option-flag { float: right; font-size: .9rem; font-weight: 700; color: var(--pro); }
+    .ref-block.off { background: transparent; border-style: dashed; color: var(--slate); }
+    .ref-block.off li::before { background: transparent; border: 1.5px solid var(--rule); }
+
+    /* ===== Documents (CV & grille) ===== */
+    .docs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+    .doc { display: grid; grid-template-columns: 150px 1fr; gap: 1.4rem; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r); padding: 1.25rem; }
+    .doc-preview { border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; background: var(--paper); aspect-ratio: 3 / 4; cursor: zoom-in; padding: 0; }
+    .doc-preview img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .doc h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: .4rem; }
+    .doc-meta { color: var(--slate); font-size: .95rem; margin-bottom: 1.3rem; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+    /* ===== Réalisations ===== */
+    .filters { display: grid; grid-template-columns: 7.5rem 1fr; gap: .9rem 1rem; align-items: start; margin-bottom: 1.25rem; }
+    .filters-label { font-weight: 700; padding-top: .45rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .chip {
+      display: inline-flex; align-items: center; gap: .45rem; cursor: pointer;
+      font: 400 .95rem/1 var(--body); padding: .5rem .7rem; border-radius: var(--r);
+      background: var(--sheet); border: 1px solid var(--rule); color: var(--ink);
+    }
+    .chip:hover { border-color: var(--ink); }
+    .chip.on { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
+    .chip.empty { opacity: .45; }
+    .chip .sw { width: 10px; height: 10px; border-radius: 2px; }
+    .chip-count { font-variant-numeric: tabular-nums; font-size: .82rem; opacity: .75; }
+
+    .view-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 1rem 0; margin-bottom: 1.5rem; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .view-count { color: var(--slate); font-size: 1rem; margin: 0; }
+    .view-toggle { display: inline-flex; border: 1.5px solid var(--ink); border-radius: var(--r); overflow: hidden; }
+    .view-toggle button { font: 700 .95rem/1 var(--body); padding: .6rem 1rem; border: 0; background: var(--sheet); color: var(--ink); cursor: pointer; }
+    .view-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+
+    .mgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+    .mcard {
+      --c: var(--ink); --tint: var(--paper);
+      display: flex; flex-direction: column; background: var(--sheet);
+      border: 1px solid var(--rule); border-top: 5px solid var(--c); border-radius: var(--r);
+      cursor: pointer; overflow: hidden;
+    }
+    .mcard:hover { border-color: var(--ink); border-top-color: var(--c); }
+    .mcard[data-ctx="pro"] { --c: var(--pro); --tint: var(--pro-tint); }
+    .mcard[data-ctx="ecole"] { --c: var(--ecole-swatch); --tint: var(--ecole-tint); }
+    .mcard[data-ctx="E6"] { --c: var(--e6); --tint: var(--e6-tint); }
+    .mcard[data-ctx="certif"] { --c: var(--certif); --tint: var(--certif-tint); }
+    .mcard[data-ctx="perso"] { --c: var(--perso); --tint: var(--perso-tint); }
+    .media { aspect-ratio: 16 / 9; background: var(--tint); border-bottom: 1px solid var(--rule-soft); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .media img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .media.logo img { width: auto; height: auto; max-width: 55%; max-height: 50%; object-fit: contain; }
+    .media.logo.dark { background: var(--ink); }
+    .media.plain svg { width: 64px; height: 64px; color: var(--c); }
+    .mcard[data-ctx="ecole"] .media.plain svg { color: var(--ecole); }
+    .mcard-body { padding: 1.15rem 1.2rem 1.25rem; display: flex; flex-direction: column; flex: 1; }
+    .mcard-ctx { font-size: .88rem; font-weight: 700; color: var(--c); margin-bottom: .45rem; }
+    .mcard[data-ctx="ecole"] .mcard-ctx { color: var(--ecole); }
+    .mcard-title { font: 700 1.2rem/1.2 var(--body); margin: 0 0 .5rem; }
+    .mcard-desc { color: var(--slate); font-size: 1rem; line-height: 1.5; margin: 0 0 .9rem; }
+    .mcard-comp { font-size: .88rem; color: var(--slate); margin-bottom: .9rem; padding-top: .7rem; border-top: 1px dashed var(--rule); }
+    .tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: 1rem; }
+    .tag { font-size: .82rem; padding: .25rem .5rem; border-radius: 3px; background: var(--paper); color: var(--slate); }
+    .mcard-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: .5rem; }
+    .mcard-more { margin-top: .9rem; font-size: .95rem; }
+    .mcard-more summary { cursor: pointer; font-weight: 700; }
+    .mcard-more ul { margin: .6rem 0 0; padding-left: 1.1rem; }
+    .mcard-more li { margin: .3rem 0; }
+    .mgrid-empty { padding: 2rem; text-align: center; background: var(--sheet); border: 1px dashed var(--rule); border-radius: var(--r); }
+
+    /* Tableau des compétences : panneau de brassage */
+    .patch { background: var(--sheet); border: 1.5px solid var(--ink); border-radius: var(--r); overflow-x: auto; }
+    .patch table { border-collapse: collapse; width: 100%; min-width: 760px; }
+    .patch th, .patch td { border-bottom: 1px solid var(--rule-soft); }
+    .patch thead th { vertical-align: bottom; padding: .9rem .25rem; border-bottom: 1.5px solid var(--ink); font: 600 .85rem/1.15 var(--body); color: var(--slate); }
+    .patch thead th.col-comp { width: 62px; }
+    .patch thead th.col-comp span { writing-mode: vertical-rl; transform: rotate(180deg); display: inline-block; max-height: 9.5rem; text-align: left; }
+    .patch thead th.col-title { text-align: left; padding-left: 1.1rem; vertical-align: bottom; font-size: .95rem; }
+    .patch tbody tr { cursor: pointer; }
+    .patch tbody tr:hover { background: var(--paper); }
+    .patch tbody tr:last-child td, .patch tbody tr:last-child th { border-bottom: 0; }
+    .patch tbody th { text-align: left; font-weight: 400; padding: .7rem 1rem .7rem 1.1rem; }
+    .patch-title { font-weight: 700; display: block; line-height: 1.3; }
+    .patch-ctx { font-size: .85rem; color: var(--slate); display: inline-flex; align-items: center; gap: .35rem; }
+    .patch-ctx i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+    .patch td { text-align: center; padding: .5rem .25rem; border-left: 1px solid var(--rule-soft); }
+    .port { display: inline-block; width: 20px; height: 16px; border-radius: 3px; border: 1.5px solid var(--rule); background: var(--paper); vertical-align: middle; position: relative; }
+    .port::after { content: ''; position: absolute; left: 50%; bottom: -1.5px; width: 8px; height: 4px; margin-left: -4px; background: var(--sheet); border: 1.5px solid var(--rule); border-bottom: 0; }
+    .port.on { background: var(--c); border-color: var(--c); }
+    .port.on::after { border-color: var(--c); }
+    .patch-legend { display: flex; flex-wrap: wrap; gap: 1.2rem; padding: .9rem 1.1rem; border-top: 1.5px solid var(--ink); font-size: .9rem; color: var(--slate); }
+    .patch-legend span { display: inline-flex; align-items: center; gap: .4rem; }
+    .patch-legend i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+
+    /* ===== Lab ===== */
+    .lab { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+    .lab-card { background: var(--sheet); border: 1px solid var(--rule); border-top: 5px solid var(--perso); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; }
+    .lab-img { aspect-ratio: 16 / 8; overflow: hidden; border-bottom: 1px solid var(--rule-soft); background: var(--ink); cursor: zoom-in; padding: 0; border-left: 0; border-right: 0; border-top: 0; width: 100%; }
+    .lab-img img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+    .lab-body { padding: 1.4rem 1.5rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
+    .lab-kind { font-size: .9rem; font-weight: 700; color: var(--perso); margin-bottom: .4rem; }
+    .lab-title { font: 800 1.55rem/1.1 var(--display); font-stretch: 80%; margin-bottom: .7rem; }
+    .lab-desc { color: var(--slate); font-size: 1.02rem; margin-bottom: 1rem; }
+
+    /* ===== Veille ===== */
+    .veille-label { font: 800 1.3rem/1 var(--display); font-stretch: 80%; margin: 0 0 1rem; }
+    .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+    .tool { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r); padding: 1.5rem 1.6rem; }
+    .tool h4 { font-size: 1.35rem; font-weight: 800; margin-bottom: .5rem; }
+    .tool p { color: var(--slate); font-size: 1.02rem; }
+    .tool-sub { font-weight: 700; font-size: .95rem; margin: 1rem 0 .5rem; }
+    .tool ul { margin: 0; padding-left: 1.1rem; font-size: 1rem; }
+    .tool li { margin: .3rem 0; }
+    .sources { list-style: none; padding: 0; margin: 0 0 3rem; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r); }
+    .source { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) auto; gap: .5rem 2rem; padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--rule-soft); align-items: start; }
+    .source:last-child { border-bottom: 0; }
+    .source h4 { font: 700 1.08rem/1.3 var(--body); margin-bottom: .3rem; }
+    .source p { color: var(--slate); font-size: .97rem; margin: 0; }
+    .source-ref { font-size: .97rem; }
+    .source-ref small { display: block; color: var(--slate); font-size: .85rem; margin-bottom: .2rem; }
+    .source a.link { font-weight: 700; white-space: nowrap; text-underline-offset: 3px; }
+    .vdocs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+    .vdoc { background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; }
+    .vdoc-head { padding: 1.6rem 1.6rem 1.3rem; border-bottom: 1px solid var(--rule-soft); }
+    .vdoc-red .vdoc-head { background: var(--certif-tint); }
+    .vdoc-blue .vdoc-head { background: var(--pro-tint); }
+    .vdoc-theme { font-weight: 700; font-size: .95rem; }
+    .vdoc-red .vdoc-theme { color: var(--certif); }
+    .vdoc-blue .vdoc-theme { color: var(--pro); }
+    .vdoc-stat { margin-top: .6rem; font-size: 1.05rem; max-width: 24ch; }
+    .vdoc-stat b { display: block; font: 850 4.5rem/.9 var(--display); font-stretch: 70%; margin-bottom: .3rem; }
+    .vdoc-body { padding: 1.5rem 1.6rem 1.6rem; display: flex; flex-direction: column; flex: 1; }
+    .vdoc-date { color: var(--slate); font-size: .95rem; margin-bottom: .5rem; }
+    .vdoc h3 { font-size: 1.7rem; font-weight: 800; margin-bottom: .8rem; }
+    .vdoc p { color: var(--slate); font-size: 1.02rem; }
+    .vdoc-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: .6rem; }
+
+    /* ===== Réseau ===== */
+    .social { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1.5px solid var(--ink); border-radius: var(--r); background: var(--sheet); overflow: hidden; }
+    .scard { display: block; padding: 1.5rem 1.6rem; text-decoration: none; border-right: 1px solid var(--rule); }
+    .scard:last-child { border-right: 0; }
+    .scard:hover { background: var(--ink); color: var(--sheet); }
+    .scard:hover .scard-url { color: #C5CED8; }
+    .scard-name { font: 800 1.5rem/1 var(--display); font-stretch: 80%; margin-bottom: .6rem; display: block; }
+    .scard-url { color: var(--slate); font-size: .95rem; overflow-wrap: anywhere; }
+    footer { padding: 2rem 0 3rem; color: var(--slate); font-size: .95rem; }
+
+    /* ===== Fenêtres (PDF / image) ===== */
+    .modal-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(24, 33, 43, .72); display: none; align-items: center; justify-content: center; padding: 1.5rem; }
+    .modal-overlay.open { display: flex; }
+    .modal { background: var(--sheet); border-radius: var(--r); width: min(1000px, 100%); height: min(88vh, 900px); display: flex; flex-direction: column; overflow: hidden; border: 1.5px solid var(--ink); }
+    .modal.img-modal { height: auto; max-height: 90vh; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--rule); }
+    .modal-title { font: 800 1.35rem/1.1 var(--display); font-stretch: 80%; }
+    .modal-meta { color: var(--slate); font-size: .9rem; margin-top: .25rem; }
+    .modal-close { width: 40px; height: 40px; border: 1.5px solid var(--ink); background: var(--sheet); border-radius: var(--r); font-size: 1.1rem; cursor: pointer; flex-shrink: 0; }
+    .modal-close:hover { background: var(--ink); color: var(--sheet); }
+    .modal-body { flex: 1; min-height: 0; background: var(--paper); display: flex; }
+    .modal-body iframe { border: 0; width: 100%; height: 100%; background: var(--paper); }
+    .modal-empty { margin: auto; text-align: center; padding: 2rem; max-width: 40ch; }
+    .modal-empty-title { font: 800 1.5rem/1.1 var(--display); font-stretch: 80%; margin-bottom: .5rem; }
+    .modal-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: .85rem 1.25rem; border-top: 1px solid var(--rule); font-size: .92rem; color: var(--slate); }
+    .modal-foot strong { color: var(--ink); }
+    .modal-actions { display: flex; gap: .5rem; }
+    .img-modal .modal-body { padding: 1rem; overflow: auto; }
+    .img-modal .modal-body img { margin: auto; max-height: 72vh; width: auto; border: 1px solid var(--rule); }
+
+    /* ===== Adaptation écrans ===== */
+    @media (max-width: 1080px) {
+      .nav-links a { padding: .45rem .4rem; font-size: .9rem; }
+      .mgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .projet { grid-template-columns: 1fr 1fr; }
+      .projet-col:nth-child(2) { border-right: 0; }
+      .projet-next { grid-column: 1 / -1; border-radius: 0 0 var(--r) var(--r); }
+    }
+    @media (max-width: 900px) {
+      .nav-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; background: var(--paper); border-bottom: 1px solid var(--rule); padding: .5rem 1rem 1rem; margin: 0; }
+      #nav.open .nav-links { display: flex; }
+      .nav-links a { font-size: 1.05rem; padding: .75rem .5rem; color: var(--ink); }
+      .nav-contact { display: none; }
+      .hero, .sec-head, .about, .ref, .docs, .lab, .tools, .vdocs { grid-template-columns: 1fr; }
+      .about-photo { max-width: 240px; }
+      .source { grid-template-columns: 1fr; }
+      .social { grid-template-columns: 1fr; }
+      .scard { border-right: 0; border-bottom: 1px solid var(--rule); }
+      .scard:last-child { border-bottom: 0; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 1.0625rem; }
+      .wrap { padding: 0 1.15rem; }
+      section { padding: 4rem 0; }
+      .mgrid, .projet { grid-template-columns: 1fr; }
+      .projet-col { border-right: 0; border-bottom: 1px solid var(--rule); }
+      .projet-next { border-radius: 0 0 var(--r) var(--r); }
+      .filters { grid-template-columns: 1fr; gap: .5rem; }
+      .filters-label { padding-top: .6rem; }
+      .doc { grid-template-columns: 100px 1fr; gap: 1rem; }
+      .fiche-row { grid-template-columns: 7.5rem 1fr; }
+      .xp li { grid-template-columns: 1fr; }
+      .xp-period { text-align: left; }
+      .modal-overlay { padding: .5rem; }
+    }
+    @media print {
+      .topbar, .view-bar, .filters, .modal-overlay { display: none !important; }
+      section { padding: 2rem 0; break-inside: avoid-page; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <nav class="wrap" id="nav" aria-label="Navigation principale">
+      <a href="#accueil" class="brand">
+        <span class="brand-ports" aria-hidden="true"><i style="background:var(--pro)"></i><i style="background:var(--ecole-swatch)"></i><i style="background:var(--perso)"></i></span>
+        Joshua Bernard
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links" onclick="toggleNav()"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#projet">Projet Pro</a></li>
+        <li><a href="#referentiel">Référentiel</a></li>
+        <li><a href="#synthese">CV &amp; Synthèse</a></li>
+        <li><a href="#realisations">Réalisations</a></li>
+        <li><a href="#lab">Lab Personnel</a></li>
+        <li><a href="#veille">Veille</a></li>
+        <li><a href="#social">Réseau</a></li>
+      </ul>
+      <a href="#social" class="btn btn-solid btn-sm nav-contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== 1. ACCUEIL ===== -->
+    <section id="accueil">
+      <div class="wrap">
+        <div class="hero">
+          <div class="hero-main">
+            <p class="hero-option">BTS SIO Option SISR</p>
+            <h1 class="hero-name"><span>Joshua</span><span>Bernard</span></h1>
+            <p class="hero-sub">Je conçois, sécurise et maintiens des infrastructures systèmes &amp; réseaux, avec la cybersécurité en ligne de mire.</p>
+            <div class="hero-cta">
+              <a href="#realisations" class="btn btn-solid">Voir mes Réalisations</a>
+              <a href="cv.pdf" target="_blank" rel="noopener" class="btn">Mon CV</a>
+            </div>
+          </div>
+
+          <aside class="fiche" aria-label="Fiche candidat">
+            <div class="fiche-head">
+              Fiche candidat
+              <span class="fiche-ports" aria-hidden="true"><i style="background:var(--pro)"></i><i style="background:var(--ecole-swatch)"></i><i style="background:var(--perso)"></i><i style="background:var(--e6)"></i><i style="background:var(--certif)"></i></span>
+            </div>
+            <dl>
+              <div class="fiche-row"><dt>Formation</dt><dd>BTS SIO option SISR<small>IPSSI SQY · 2 ans de formation</small></dd></div>
+              <div class="fiche-row"><dt>Stage</dt><dd>Prescom<small>Technicien informatique · Avr. 2026 — Juin 2026</small></dd></div>
+              <div class="fiche-row"><dt>Objectif</dt><dd>Administrateur Systèmes &amp; Réseaux<small>Puis Analyste SOC / SecOps</small></dd></div>
+              <div class="fiche-row"><dt>Certifications</dt><dd>SecNumacadémie — ANSSI<small>Atelier RGPD — CNIL</small></dd></div>
+              <div class="fiche-row"><dt>Documents</dt><dd><a href="#synthese">CV &amp; tableau de synthèse</a></dd></div>
+            </dl>
+          </aside>
+        </div>
+
+        <div class="about">
+          <div class="about-photo">
+            <img src="images/photo-profil.webp" alt="Photo de Joshua Bernard" loading="lazy">
+            <div class="about-badge">2 ans<small>de formation</small></div>
+          </div>
+          <div>
+            <h2 class="about-h">Je m'appelle Joshua Bernard, je suis actuellement étudiant à l'IPSSI SQY, grande école d'informatique.</h2>
+            <p class="about-p">Actuellement en formation BTS SIO option SISR, je me suis spécialisé dans les solutions d'infrastructure, les systèmes et les réseaux. Je suis passionné d'informatique, d'automobile, de musique et d'escalade.</p>
+            <h3 class="xp-title">Expériences</h3>
+            <ul class="xp">
+              <li>
+                <div><div class="xp-name">Lycée privé Saint Vincent De Paul - Versailles</div><div class="xp-meta">Baccalauréat Technologique STD2A</div></div>
+                <div class="xp-period">Sept. 2022 — Juin. 2025</div>
+              </li>
+              <li>
+                <div><div class="xp-name">E.Leclerc - Bois d'Arcy</div><div class="xp-meta">Hôte de Caisse · CDD</div></div>
+                <div class="xp-period">Juil. 2025 — Oct. 2025</div>
+              </li>
+              <li>
+                <div><div class="xp-name">Prescom</div><div class="xp-meta">Technicien informatique · Stage BTS SIO SISR (deux sites)</div></div>
+                <div class="xp-period">Avr. 2026 — Juin 2026</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. PROJET PROFESSIONNEL ===== -->
+    <section id="projet">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title"><span class="sec-kicker">Objectif de carrière</span>Mon Projet Professionnel</h2>
+          <p class="sec-sub">Ma trajectoire, mes ambitions et comment mes certifications s'inscrivent dans mon parcours vers la cybersécurité.</p>
+        </div>
+        <div class="projet">
+          <div class="projet-col">
+            <h3>Objectif visé</h3>
+            <span class="when">Court &amp; moyen terme</span>
+            <div class="projet-item">
+              <h4>Administrateur Systèmes &amp; Réseaux</h4>
+              <p>Gérer et sécuriser des infrastructures réseau, administrer des serveurs et assurer la continuité de service en entreprise.</p>
+            </div>
+            <div class="projet-item">
+              <h4>Analyste SOC / SecOps</h4>
+              <p>À terme, évoluer vers la surveillance des systèmes d'information, la détection d'incidents et la réponse aux cybermenaces au sein d'un centre opérationnel de sécurité.</p>
+            </div>
+          </div>
+          <div class="projet-col">
+            <h3>Certifications &amp; leur rôle</h3>
+            <span class="when">Ce qu'elles apportent à mon parcours</span>
+            <div class="projet-item">
+              <h4>SecNumacadémie — ANSSI <span class="date-tag">Janv. 2026</span></h4>
+              <p>Cette certification valide des bases solides en cybersécurité (Sécurité des systèmes d'information, authentification, sécurité sur Internet, postes). Elle renforce directement ma crédibilité pour des postes orientés infrastructure et SecOps.</p>
+            </div>
+            <div class="projet-item">
+              <h4>Atelier RGPD — CNIL <span class="date-tag">Nov.–Janv. 2026</span></h4>
+              <p>6 modules couvrant le RGPD, la protection des données et la conformité. Indispensable pour tout professionnel informatique qui gère les systèmes d'information en entreprise, et particulièrement valorisé dans les environnements soumis à des obligations légales.</p>
+            </div>
+          </div>
+          <div class="projet-col projet-next">
+            <h3>Prochaine étape : Bachelor 3 &amp; Mastère</h3>
+            <p>Administrateur Réseaux / SecOps puis Mastère Cybersécurité &amp; Cloud — IPSSI SQY</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. RÉFÉRENTIEL ===== -->
+    <section id="referentiel">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title"><span class="sec-kicker">Critères officiels SIEC</span>Référentiel BTS SIO</h2>
+          <p class="sec-sub">Les compétences ci-dessous sont celles que j’ai réellement mises en pratique dans mes réalisations, selon le contexte professionnel, scolaire et personnel.</p>
+        </div>
+
+        <h3 class="ref-group">Tronc commun</h3>
+        <div class="ref">
+          <div class="ref-block">
+            <h3>Support &amp; services</h3>
+            <span class="bloc">Bloc 1</span>
+            <ul>
+              <li>Gérer le patrimoine informatique et l'inventaire des ressources</li>
+              <li>Répondre aux incidents et aux demandes d'assistance en environnement réel</li>
+              <li>Mettre à disposition des services et organiser le travail en mode projet</li>
+            </ul>
+          </div>
+          <div class="ref-block">
+            <h3>Cybersécurité</h3>
+            <span class="bloc">Bloc 3</span>
+            <ul>
+              <li>Protéger les données à caractère personnel et appliquer la conformité RGPD</li>
+              <li>Sécuriser les équipements, les accès et les usages utilisateurs</li>
+              <li>Assurer la continuité de service et la disponibilité des services</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="ref-group">Les spécialités (bloc 2)</h3>
+        <div class="ref">
+          <div class="ref-block option">
+            <span class="ref-option-flag">Mon option</span>
+            <h3>Spécialité SISR</h3>
+            <span class="bloc">Systèmes &amp; Réseaux</span>
+            <ul>
+              <li>Concevoir une solution d'infrastructure réseau adaptée à un contexte métier</li>
+              <li>Installer, tester et sécuriser l'infrastructure avant déploiement</li>
+              <li>Exploiter, dépanner et documenter les services mis à disposition</li>
+            </ul>
+          </div>
+          <div class="ref-block off">
+            <h3>Spécialité SLAM</h3>
+            <span class="bloc">Développement logiciel</span>
+            <ul>
+              <li>Concevoir et développer une solution applicative</li>
+              <li>Assurer la maintenance corrective ou évolutive</li>
+              <li>Gérer les données (Conception SGBD)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. CV & GRILLE ===== -->
+    <section id="synthese">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title"><span class="sec-kicker">Documents officiels</span>CV &amp; Grille de notation</h2>
+        </div>
+        <div class="docs">
+          <article class="doc">
+            <button class="doc-preview" type="button" onclick="openModal('cv')" aria-label="Aperçu du CV">
+              <img src="apercus/cv.jpg" alt="Aperçu du CV de Joshua Bernard" loading="lazy">
+            </button>
+            <div>
+              <h3>CV — Joshua Bernard</h3>
+              <div class="doc-meta">Technicien Informatique · BTS SIO SISR · PDF 2025</div>
+              <div class="doc-actions">
+                <button onclick="openModal('cv')" type="button" class="btn btn-sm">Aperçu</button>
+                <a href="cv.pdf" target="_blank" rel="noopener" class="btn btn-solid btn-sm">Télécharger</a>
+              </div>
+            </div>
+          </article>
+          <article class="doc">
+            <button class="doc-preview" type="button" onclick="openImage('images/grille-eval-tableau-synthese.png', 'Grille d\'évaluation BTS SIO', 'Grille d\'aide à l\'évaluation · ANNEXE VI-3')" aria-label="Agrandir la grille d'évaluation">
+              <img src="apercus/grille-eval.jpg" alt="Aperçu de la grille d'évaluation BTS SIO" loading="lazy">
+            </button>
+            <div>
+              <h3>Grille d'évaluation BTS SIO</h3>
+              <div class="doc-meta">Grille d'aide à l'évaluation · ANNEXE VI-3 · PNG</div>
+              <div class="doc-actions">
+                <a href="images/grille-eval-tableau-synthese.png" download class="btn btn-solid btn-sm">Télécharger</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. RÉALISATIONS ===== -->
+    <section id="realisations">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title">Réalisations</h2>
+          <p class="sec-sub">Missions et projets réalisés en stage, en cours et à titre personnel. Les cartes ci-dessous sont classées par contexte puis par compétences BTS SIO mobilisées.</p>
+        </div>
+
+        <div class="filters">
+          <div class="filters-label" id="lbl-ctx">Contexte</div>
+          <div class="chips" role="group" aria-labelledby="lbl-ctx">
+            <button class="chip on" data-filter="ctx" data-val="all">Tout</button>
+            <button class="chip" data-filter="ctx" data-val="pro"><i class="sw" style="background:var(--pro)"></i>Pro</button>
+            <button class="chip" data-filter="ctx" data-val="ecole"><i class="sw" style="background:var(--ecole-swatch)"></i>École</button>
+            <button class="chip" data-filter="ctx" data-val="perso"><i class="sw" style="background:var(--perso)"></i>Perso</button>
+            <button class="chip" data-filter="ctx" data-val="E6"><i class="sw" style="background:var(--e6)"></i>E6</button>
+            <button class="chip" data-filter="ctx" data-val="certif"><i class="sw" style="background:var(--certif)"></i>Certifications</button>
+          </div>
+          <div class="filters-label" id="lbl-comp">Compétences</div>
+          <div class="chips" role="group" aria-labelledby="lbl-comp">
+            <button class="chip on" data-filter="comp" data-val="all">Toutes</button>
+            <button class="chip" data-filter="comp" data-val="patrimoine">Gérer le patrimoine</button>
+            <button class="chip" data-filter="comp" data-val="incidents">Répondre aux incidents</button>
+            <button class="chip" data-filter="comp" data-val="service">Mettre à disposition un service</button>
+            <button class="chip" data-filter="comp" data-val="projet">Travailler en mode projet</button>
+            <button class="chip" data-filter="comp" data-val="securite">Sécuriser les équipements</button>
+            <button class="chip" data-filter="comp" data-val="conformite">Protéger les données</button>
+            <button class="chip" data-filter="comp" data-val="certif">Certification</button>
+          </div>
+        </div>
+
+        <div class="view-bar">
+          <p class="view-count" id="view-count" aria-live="polite"></p>
+          <div class="view-toggle" role="group" aria-label="Affichage des réalisations">
+            <button type="button" data-view="cards" aria-pressed="true">Fiches</button>
+            <button type="button" data-view="table" aria-pressed="false">Tableau des compétences</button>
+          </div>
+        </div>
+
+        <div class="mgrid" id="mgrid">
+          <article class="mcard" data-ctx="ecole" data-comp="patrimoine service" data-doc="schema-reseau">
+            <div class="media"><img src="apercus/schema-reseau.jpg" alt="Schéma réseau de l'infrastructure virtuelle du TP" loading="lazy"></div>
+            <div class="mcard-body">
+              <div class="mcard-ctx">École</div>
+              <h3 class="mcard-title">Recenser les ressources — Schéma réseau</h3>
+              <p class="mcard-desc">Inventaire du parc informatique virtuel pour un TP en classe et réalisation du schéma réseau.</p>
+              <div class="mcard-comp">Gérer le patrimoine · Mettre à disposition un service</div>
+              <div class="tags"><span class="tag">Infrastructure</span><span class="tag">Réseau</span></div>
+              <div class="mcard-actions"><button class="btn btn-sm" type="button" onclick="openModal('schema-reseau')">Lire la doc</button></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-ctx="ecole" data-comp="service securite" data-doc="tp1">
+            <div class="media"><img src="apercus/doc-tp1.jpg" alt="Documentation TP1 : installation et configuration de pfSense" loading="lazy"></div>
+            <div class="mcard-body">
+              <div class="mcard-ctx">École</div>
+              <h3 class="mcard-title">TP1 — Pare-feu pfSense sous VirtualBox</h3>
+              <p class="mcard-desc">Création de la VM, installation de pfSense, configuration des interfaces et de l'adressage des zones USER, VIP, SRV et DMZ, puis tests réseau.</p>
+              <div class="mcard-comp">Mettre à disposition un service · Sécuriser les équipements</div>
+              <div class="tags"><span class="tag">pfSense</span><span class="tag">VirtualBox</span><span class="tag">Adressage IP</span></div>
+              <div class="mcard-actions"><button class="btn btn-sm" type="button" onclick="openModal('tp1')">Lire la doc</button><a href="documentations/tp1.pdf" download class="btn btn-solid btn-sm">Télécharger</a></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-ctx="ecole" data-comp="service incidents" data-doc="tp2">
+            <div class="media"><img src="apercus/doc-tp2.jpg" alt="Documentation TP2 : services DNS et DHCP sous Windows Server 2019" loading="lazy"></div>
+            <div class="mcard-body">
+              <div class="mcard-ctx">École</div>
+              <h3 class="mcard-title">TP2 — DNS et DHCP sous Windows Server 2019</h3>
+              <p class="mcard-desc">Configuration en PowerShell : IP statique, rôles DNS et DHCP, redirecteurs, étendues, relais DHCP sur pfSense, autorisation dans l'AD et résolution d'un problème de réservation côté Linux.</p>
+              <div class="mcard-comp">Mettre à disposition un service · Répondre aux incidents</div>
+              <div class="tags"><span class="tag">Windows Server</span><span class="tag">PowerShell</span><span class="tag">DNS</span><span class="tag">DHCP</span></div>
+              <div class="mcard-actions"><button class="btn btn-sm" type="button" onclick="openModal('tp2')">Lire la doc</button><a href="documentations/tp2.pdf" download class="btn btn-solid btn-sm">Télécharger</a></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-ctx="ecole" data-comp="service securite patrimoine" data-doc="tp3">
+            <div class="media"><img src="apercus/doc-tp3.jpg" alt="Documentation TP3 : Active Directory et intégration des clients" loading="lazy"></div>
+            <div class="mcard-body">
+              <div class="mcard-ctx">École</div>
+              <h3 class="mcard-title">TP3 — Active Directory et clients Windows / Debian</h3>
+              <p class="mcard-desc">Installation d'AD DS et DNS, DHCP intégré à l'AD, zone DNS inverse, création d'utilisateurs, jonction au domaine d'un client Windows 10 et d'un client Debian, groupes de sécurité.</p>
+              <div class="mcard-comp">Mettre à disposition un service · Sécuriser les accès</div>
+              <div class="tags"><span class="tag">Active Directory</span><span class="tag">Debian</span><span class="tag">Windows 10</span></div>
+              <div class="mcard-actions"><button class="btn btn-sm" type="button" onclick="openModal('tp3')">Lire la doc</button><a href="documentations/tp3.pdf" download class="btn btn-solid btn-sm">Télécharger</a></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-ctx="certif" data-comp="certif securite" data-doc="secnum">
+            <div class="media"><img src="apercus/certif-secnum.jpg" alt="Attestation SecNumacadémie de l'ANSSI" loading="lazy"></div>
+            <div class="mcard-body">
+              <div class="mcard-ctx">Certification</div>
+              <h3 class="mcard-title">SecNumacadémie — ANSSI</h3>
+              <p class="mcard-desc">MOOC de l'ANSSI validé en janvier 2026 : panorama de la SSI (86 %), sécurité de l'authentification (92 %), sécurité sur Internet (88 %) et sécurité du poste de travail et nomadisme (92 %).</p>
+              <div class="mcard-comp">Certification ANSSI · Sécuriser les équipements</div>
+              <div class="tags"><span class="tag">ANSSI</span><span class="tag">SSI</span><span class="tag">Authentification</span></div>
+              <div class="mcard-actions"><button class="btn btn-sm" type="button" onclick="openModal('secnum')">Voir</button><a href="certifications/certificat-secnum.pdf" download class="btn btn-solid btn-sm">Télécharger</a></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-ctx="certif" data-comp="certif conformite" data-doc="cnil">
+            <div class="media"><img src="apercus/certif-cnil.jpg" alt="Certificat de l'Atelier RGPD de la CNIL" loading="lazy"></div>
+            <div class="mcard-body">
+              <div class="mcard-ctx">Certification</div>
+              <h3 class="mcard-title">Atelier RGPD — CNIL</h3>
+              <p class="mcard-desc">Formation de la CNIL en 6 modules : notions clés du RGPD, principes de la protection des données, responsabilités des acteurs, DPO et outils de conformité, collectivités territoriales, travail et données personnelles.</p>
+              <div class="mcard-comp">Certification CNIL · Protéger les données</div>
+              <div class="tags"><span class="tag">RGPD</span><span class="tag">CNIL</span><span class="tag">Conformité</span></div>
+              <div class="mcard-actions"><button class="btn btn-sm" type="button" onclick="openModal('cnil')">Voir</button><a href="certifications/certificat-cnil.pdf" download class="btn btn-solid btn-sm">Télécharger</a></div>
+              <details class="mcard-more">
+                <summary>Attestations des 6 modules</summary>
+                <ul>
+                  <li><a href="certifications/cnil/module-1-rgpd-notions-cles.pdf" target="_blank" rel="noopener">Module 1 — Le RGPD et ses notions clés</a></li>
+                  <li><a href="certifications/cnil/module-2-principes-protection-donnees.pdf" target="_blank" rel="noopener">Module 2 — Les principes de la protection des données</a></li>
+                  <li><a href="certifications/cnil/module-3-responsabilites-acteurs.pdf" target="_blank" rel="noopener">Module 3 — Les responsabilités des acteurs</a></li>
+                  <li><a href="certifications/cnil/module-4-dpo-outils-conformite.pdf" target="_blank" rel="noopener">Module 4 — Le DPO et les outils de la conformité</a></li>
+                  <li><a href="certifications/cnil/module-5-collectivites-territoriales.pdf" target="_blank" rel="noopener">Module 5 — Les collectivités territoriales</a></li>
+                  <li><a href="certifications/cnil/module-6-travail-donnees-personnelles.pdf" target="_blank" rel="noopener">Module 6 — Travail et données personnelles</a></li>
+                </ul>
+              </details>
+            </div>
+          </article>
+
+          <article class="mcard" data-ctx="pro" data-comp="incidents securite service" data-doc="wifi-radius">
+            <div class="media logo dark"><img src="images/logo-wifi.webp" alt="Mise en place d'un Wi-Fi sécurisé avec RADIUS" loading="lazy"></div>
+            <div class="mcard-body">
+              <div class="mcard-ctx">Pro</div>
+              <h3 class="mcard-title">Mise en place d'une connexion Wi-Fi plus sécurisée sur le deuxième site avec double authentification</h3>
+              <p class="mcard-desc">Mise en place d'une connexion Wi-Fi plus sécurisée sur le deuxième site, avec le protocole RADIUS (MS-CHAPv2, PEAP/EAP). Administration du service réseau du site.</p>
+              <div class="mcard-comp">Répondre aux incidents · Sécuriser les équipements</div>
+              <div class="tags"><span class="tag">Réseau</span><span class="tag">Stage</span><span class="tag">PEAP/EAP</span></div>
+              <div class="mcard-actions"><button class="btn btn-sm" type="button" onclick="openModal('wifi-radius')">Lire la doc</button></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-ctx="pro" data-comp="incidents service" data-doc="tickets-assistance">
+            <div class="media logo dark"><img src="images/logo-prescom-blanc.webp" alt="Logo Prescom — prise en charge des tickets d'assistance" loading="lazy"></div>
+            <div class="mcard-body">
+              <div class="mcard-ctx">Pro</div>
+              <h3 class="mcard-title">Prise en charge de tickets de demande d'assistance physique et à distance</h3>
+              <p class="mcard-desc">Traitement et résolution de tickets d'incidents en stage : prise de contact avec l'utilisateur, diagnostic, intervention sur poste ou à distance, clôture. Diagnostic et intervention sur des ordinateurs d'employés. Remplacement de pièces défectueuses.</p>
+              <div class="mcard-comp">Répondre aux incidents</div>
+              <div class="tags"><span class="tag">Tickets</span><span class="tag">Assistance</span><span class="tag">Stage</span></div>
+              <div class="mcard-actions"><button class="btn btn-sm" type="button" onclick="openModal('tickets-assistance')">Lire la doc</button></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-ctx="pro" data-comp="patrimoine service" data-doc="inventaire">
+            <div class="media logo dark"><img src="images/logo-prescom-blanc.webp" alt="Logo Prescom — inventaire du parc informatique" loading="lazy"></div>
+            <div class="mcard-body">
+              <div class="mcard-ctx">Pro</div>
+              <h3 class="mcard-title">Mise en place et mise à jour de l'inventaire des outils de l'entreprise</h3>
+              <p class="mcard-desc">Mise en place et mise à jour de l'inventaire des outils de l'entreprise (Pack Office, licences antivirus, ordinateurs, souris, téléphones) des employés des deux sites.</p>
+              <div class="mcard-comp">Gérer le patrimoine · Inventaire</div>
+              <div class="tags"><span class="tag">Inventaire</span><span class="tag">Excel</span><span class="tag">Stage</span></div>
+              <div class="mcard-actions"><button class="btn btn-sm" type="button" onclick="openModal('inventaire')">Lire la doc</button></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-ctx="pro" data-comp="service projet" data-doc="doc-clonezilla">
+            <div class="media"><img src="apercus/doc-prescom.jpg" alt="Aperçu de la documentation technique CloneZilla" loading="lazy"></div>
+            <div class="mcard-body">
+              <div class="mcard-ctx">Pro</div>
+              <h3 class="mcard-title">Création d'une documentation technique</h3>
+              <p class="mcard-desc">Écriture d'une documentation technique pour l'installation et l'utilisation de CloneZilla avec un disque dur.</p>
+              <div class="mcard-comp">Mettre à disposition un service · Travailler en mode projet</div>
+              <div class="tags"><span class="tag">Word</span><span class="tag">CloneZilla</span><span class="tag">Rufus</span><span class="tag">DOC</span></div>
+              <div class="mcard-actions"><button class="btn btn-sm" type="button" onclick="openModal('doc-clonezilla')">Lire la doc</button></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-ctx="pro" data-comp="patrimoine incidents service" data-doc="preparation-machines">
+            <div class="media"><img src="images/reparation-pc.webp" alt="Préparation et reconditionnement d'un ordinateur" loading="lazy"></div>
+            <div class="mcard-body">
+              <div class="mcard-ctx">Pro</div>
+              <h3 class="mcard-title">Préparation des machines utilisateurs</h3>
+              <p class="mcard-desc">Préparation des machines de nouveaux utilisateurs, reconditionnement d'anciennes machines pour de nouveaux utilisateurs (stagiaires).</p>
+              <div class="mcard-comp">Gérer le patrimoine · Répondre aux incidents</div>
+              <div class="tags"><span class="tag">Préparation</span><span class="tag">Technicien</span><span class="tag">Reconditionnement</span><span class="tag">Réparation</span></div>
+              <div class="mcard-actions"><button class="btn btn-sm" type="button" onclick="openModal('preparation-machines')">Lire la doc</button></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-ctx="pro" data-comp="securite patrimoine incidents" data-doc="antivirus-bitdefender">
+            <div class="media"><img src="apercus/console-bitdefender.jpg" alt="Console d'administration de l'antivirus Bitdefender" loading="lazy"></div>
+            <div class="mcard-body">
+              <div class="mcard-ctx">Pro</div>
+              <h3 class="mcard-title">Administration de l'antivirus de l'entreprise</h3>
+              <p class="mcard-desc">Gestion et maintenance de l'antivirus Bitdefender et de ses licences pour tous les postes de l'entreprise.</p>
+              <div class="mcard-comp">Sécuriser les équipements · Gérer le patrimoine</div>
+              <div class="tags"><span class="tag">Antivirus</span><span class="tag">Gestion</span><span class="tag">Maintenance</span><span class="tag">Sécurité</span></div>
+              <div class="mcard-actions"><button class="btn btn-sm" type="button" onclick="openModal('antivirus-bitdefender')">Lire la doc</button></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-ctx="pro" data-comp="securite service patrimoine" data-doc="profils-utilisateurs">
+            <div class="media logo dark"><img src="images/logo-prescom-blanc.webp" alt="Logo Prescom — gestion des profils utilisateurs" loading="lazy"></div>
+            <div class="mcard-body">
+              <div class="mcard-ctx">Pro</div>
+              <h3 class="mcard-title">Création de profils utilisateurs et administrateurs</h3>
+              <p class="mcard-desc">Création et gestion des profils utilisateurs et administrateurs pour l'ensemble des postes de l'entreprise.</p>
+              <div class="mcard-comp">Sécuriser les équipements · Mettre à disposition un service</div>
+              <div class="tags"><span class="tag">Utilisateurs</span><span class="tag">Administrateurs</span><span class="tag">Gestion</span><span class="tag">Sécurité</span></div>
+              <div class="mcard-actions"><button class="btn btn-sm" type="button" onclick="openModal('profils-utilisateurs')">Lire la doc</button></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-ctx="pro" data-comp="service projet" data-doc="presentation-stagiaires">
+            <div class="media logo dark"><img src="images/logo-prescom-blanc.webp" alt="Logo Prescom — présentation du service informatique" loading="lazy"></div>
+            <div class="mcard-body">
+              <div class="mcard-ctx">Pro</div>
+              <h3 class="mcard-title">Présentation du service IT à deux stagiaires de lycée</h3>
+              <p class="mcard-desc">Présentation et explication du service informatique à deux stagiaires de lycée. Intervention au sein d'un service de l'entreprise, accompagné des stagiaires.</p>
+              <div class="mcard-comp">Mettre à disposition un service · Travailler en mode projet</div>
+              <div class="tags"><span class="tag">Présentation</span><span class="tag">Stagiaires</span><span class="tag">IT</span></div>
+              <div class="mcard-actions"><button class="btn btn-sm" type="button" onclick="openModal('presentation-stagiaires')">Lire la doc</button></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-ctx="E6" data-comp="projet service" data-doc="projet-e6">
+            <div class="media plain" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+            </div>
+            <div class="mcard-body">
+              <div class="mcard-ctx">E6</div>
+              <h3 class="mcard-title">Organisation du projet E6 — Dossier pro</h3>
+              <p class="mcard-desc">Planification et rédaction du dossier E6 : page de garde, deux réalisations professionnelles structurées avec contexte, CDC et bilan.</p>
+              <div class="mcard-comp">Travailler en mode projet · Mettre à disposition un service</div>
+              <div class="tags"><span class="tag">E6</span><span class="tag">Gestion projet</span><span class="tag">Trello</span></div>
+              <div class="mcard-actions"><button class="btn btn-sm" type="button" onclick="openModal('projet-e6')">Lire la doc</button></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-ctx="ecole" data-comp="service patrimoine" data-doc="deploiement-services">
+            <div class="media plain" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg>
+            </div>
+            <div class="mcard-body">
+              <div class="mcard-ctx">École</div>
+              <h3 class="mcard-title">Déploiement des services E6 / TP</h3>
+              <p class="mcard-desc">Déploiement et configuration de services informatiques dans le cadre des TP et du dossier E6 : DNS, DHCP, AD, SSH, VPN, supervision.</p>
+              <div class="mcard-comp">Mettre à disposition un service · Gérer le patrimoine</div>
+              <div class="tags"><span class="tag">DNS</span><span class="tag">DHCP</span><span class="tag">AD</span><span class="tag">VPN</span></div>
+              <div class="mcard-actions"><button class="btn btn-sm" type="button" onclick="openModal('deploiement-services')">Lire la doc</button></div>
+            </div>
+          </article>
+
+          <article class="mcard" data-ctx="ecole" data-comp="projet certif" data-doc="synthese">
+            <div class="media"><img src="apercus/tableau-synthese.png" alt="Aperçu du tableau de synthèse des réalisations professionnelles" loading="lazy"></div>
+            <div class="mcard-body">
+              <div class="mcard-ctx">École</div>
+              <h3 class="mcard-title">Tableau de synthèse</h3>
+              <p class="mcard-desc">Tableau de synthèse des réalisations professionnelles durant le stage.</p>
+              <div class="mcard-comp">Tableau synthétique · Travailler en mode projet</div>
+              <div class="tags"><span class="tag">BTS SIO</span><span class="tag">Tableau</span><span class="tag">Activité</span></div>
+              <div class="mcard-actions"><button class="btn btn-sm" type="button" onclick="openModal('synthese')">Aperçu</button><a href="tableau-synthese-bts-sio-2026.pdf" download class="btn btn-solid btn-sm">Télécharger (PDF)</a></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="patch" id="patch" hidden></div>
+        <p class="mgrid-empty" id="mgrid-empty" hidden>Aucune réalisation ne correspond à ces filtres.</p>
+      </div>
+    </section>
+
+    <!-- ===== 6. LAB PERSONNEL ===== -->
+    <section id="lab">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title"><span class="sec-kicker">Environnement personnel</span>Lab Personnel</h2>
+          <p class="sec-sub">Environnement de test, d'apprentissage et d'expérimentation personnel : un serveur Proxmox VE pour héberger des machines virtuelles en continu, et VirtualBox pour les maquettes de TP.</p>
+        </div>
+        <div class="lab">
+          <article class="lab-card">
+            <button class="lab-img" type="button" onclick="openImage('apercus/lab-infra.jpg', 'Infrastructure virtualisée — Groupe BASES', 'VirtualBox')" aria-label="Agrandir la capture VirtualBox">
+              <img src="apercus/lab-infra.jpg" alt="Infrastructure virtualisée du lab personnel sous VirtualBox" loading="lazy">
+            </button>
+            <div class="lab-body">
+              <div class="lab-kind">VirtualBox</div>
+              <h3 class="lab-title">Infrastructure virtualisée — Groupe BASES</h3>
+              <p class="lab-desc">Environnement VirtualBox avec SRV-FIREWALL, SRV-AD-DNS-DHCP, CLIENT_DEBIAN, CLIENT-WIN10 et Test-script WIN2019_BASE — simulation d'une infrastructure réseau complète.</p>
+              <div class="tags"><span class="tag">VirtualBox</span><span class="tag">Windows Server 2019</span><span class="tag">Debian</span><span class="tag">Pfsense</span><span class="tag">Windows 10</span></div>
+            </div>
+          </article>
+          <article class="lab-card">
+            <button class="lab-img" type="button" onclick="openImage('apercus/lab-proxmox.jpg', 'Serveur de virtualisation — Proxmox VE 9.2', 'Proxmox VE')" aria-label="Agrandir la capture Proxmox">
+              <img src="apercus/lab-proxmox.jpg" alt="Interface web de Proxmox VE : nœud proxmox1 avec une VM Debian 13 et ses stockages" loading="lazy">
+            </button>
+            <div class="lab-body">
+              <div class="lab-kind">Proxmox VE</div>
+              <h3 class="lab-title">Serveur de virtualisation — Proxmox VE 9.2</h3>
+              <p class="lab-desc">Hyperviseur de type 1 installé sur une machine physique (nœud proxmox1) et administré depuis son interface web. Il héberge une VM Debian 13 (KVM/QEMU) et deux stockages : local (ISO, sauvegardes) et local-lvm (disques des VM).</p>
+              <div class="tags"><span class="tag">Proxmox VE</span><span class="tag">KVM / QEMU</span><span class="tag">Debian 13</span><span class="tag">LVM</span></div>
+              <div class="mcard-actions"><button class="btn btn-sm" type="button" onclick="openModal('lab-proxmox')">Lire la doc</button></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 7. VEILLE ===== -->
+    <section id="veille">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title">Veille Technologique</h2>
+          <p class="sec-sub">Comment je reste à jour sur les dernières menaces, vulnérabilités et technologies : une collecte automatique (push) avec Feedly et Google Alertes, complétée par des recherches ciblées (pull) sur des sources vérifiées.</p>
+        </div>
+
+        <h3 class="veille-label">Mes outils de veille</h3>
+        <div class="tools">
+          <div class="tool">
+            <h4>Feedly — agrégateur de flux RSS</h4>
+            <p>Regroupe sur une seule page les nouveaux articles de mes sources, avec tri et filtrage. Mes sources y sont rangées en collections, une par sujet de veille.</p>
+            <div class="tool-sub">Collections</div>
+            <ul>
+              <li><i>« Cybersécurité »</i> : CERT-FR, BleepingComputer, The Hacker News, SecurityWeek, Le Monde Informatique</li>
+              <li><i>« Biocomputing »</i> : Futura Sciences, Journal du Geek, Presse-citron, Le Monde Informatique</li>
+            </ul>
+          </div>
+          <div class="tool">
+            <h4>Google Alertes</h4>
+            <p>M'envoie un courriel dès qu'une nouvelle page correspond à mes mots-clés. Contrairement à Feedly, il explore tout le web, sans dépendre des flux RSS.</p>
+            <div class="tool-sub">Mots-clés suivis</div>
+            <div class="tags"><span class="tag">PHP2Shell</span><span class="tag">Black October</span><span class="tag">faille PHP</span><span class="tag">IA cybersécurité</span><span class="tag">intelligence organoïde</span><span class="tag">biocomputing</span><span class="tag">Cortical Labs</span><span class="tag">FinalSpark</span></div>
+          </div>
+        </div>
+
+        <h3 class="veille-label">Mes sources</h3>
+        <ul class="sources">
+          <li class="source">
+            <div><h4>YouTube — EGO</h4><p>Chaîne française de vulgarisation sur la culture numérique, le jeu vidéo et l'IA, avec des vidéos longues et documentées.</p></div>
+            <div class="source-ref"><small>Dernière vidéo · 19/11/2026</small>« Les IA d'OpenAI ont piraté OpenAI. Voilà comment. »</div>
+            <a href="https://www.youtube.com/watch?v=FHG4fO4wxi4" target="_blank" rel="noopener" class="link">Regarder</a>
+          </li>
+          <li class="source">
+            <div><h4>CERT-FR (ANSSI)</h4><p>Centre gouvernemental de veille, d'alerte et de réponse aux attaques informatiques, rattaché à l'ANSSI. Source officielle pour les alertes et les avis de sécurité.</p></div>
+            <div class="source-ref"><small>Dossier Black October</small>« CERTFR-2026-ALE-014 » — alerte sur les failles critiques PHP2Shell (21/10/2026)</div>
+            <a href="https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-014/" target="_blank" rel="noopener" class="link">Lire l'alerte</a>
+          </li>
+          <li class="source">
+            <div><h4>SFEIR — Article</h4><p>Analyse en français de PHP2Shell : comment l'IA a repéré la faille, et la course au correctif qui a suivi. Source principale de mon dossier cybersécurité.</p></div>
+            <div class="source-ref"><small>Dossier Black October</small>« PHP2Shell : l'IA a trouvé la faille avant les attaquants » (21/10/2026)</div>
+            <a href="https://www.sfeir.com/articles/php2shell-faille-php-ia-course-au-patch/" target="_blank" rel="noopener" class="link">Lire l'article</a>
+          </li>
+          <li class="source">
+            <div><h4>Journal du Geek — Article</h4><p>Article en français sur le CL1 de Cortical Labs, l'ordinateur à neurones humains qui a appris à jouer à Doom. Point de départ de mon dossier sur l'intelligence organoïde.</p></div>
+            <div class="source-ref"><small>Dossier organoïde</small>« Des neurones humains vivants ont appris à jouer à Doom » (04/03/2026)</div>
+            <a href="https://www.journaldugeek.com/2026/03/04/ordinateur-compose-neurones-jouer-doom/" target="_blank" rel="noopener" class="link">Lire l'article</a>
+          </li>
+        </ul>
+
+        <h3 class="veille-label">Mes dossiers de veille</h3>
+        <div class="vdocs">
+          <article class="vdoc vdoc-red">
+            <div class="vdoc-head">
+              <div class="vdoc-theme">Cybersécurité</div>
+              <div class="vdoc-stat"><b>70 %</b> des sites web tournent sous PHP</div>
+            </div>
+            <div class="vdoc-body">
+              <div class="vdoc-date">Octobre 2026 · Dossier complet</div>
+              <h3>Black October : l'IA et les failles PHP2Shell</h3>
+              <p>Le 21 octobre 2026, PHP publie en urgence des correctifs pour deux failles critiques (CVE-2026-109618 / 109619) permettant de prendre le contrôle d'un serveur web à distance, sans mot de passe. Présentes depuis plus de dix ans, elles ont été découvertes avec l'aide de l'IA. Analyse technique, impacts pour un administrateur SISR, remédiation et cadre réglementaire.</p>
+              <div class="tags"><span class="tag">CVE</span><span class="tag">RCE</span><span class="tag">PHP</span><span class="tag">CERT-FR</span><span class="tag">Patch management</span></div>
+              <div class="vdoc-actions">
+                <button class="btn btn-sm" type="button" onclick="openModal('php2shell')">Lire</button>
+                <a href="veilles/veille-black-october-php2shell.pdf" download class="btn btn-solid btn-sm">Télécharger le PDF</a>
+              </div>
+            </div>
+          </article>
+          <article class="vdoc vdoc-blue">
+            <div class="vdoc-head">
+              <div class="vdoc-theme">Innovation</div>
+              <div class="vdoc-stat"><b>20 W</b> consommés par un cerveau humain</div>
+            </div>
+            <div class="vdoc-body">
+              <div class="vdoc-date">Octobre 2026 · Dossier complet</div>
+              <h3>L'intelligence organoïde : des ordinateurs à neurones vivants</h3>
+              <p>Des ordinateurs calculent déjà avec des neurones humains cultivés en laboratoire : le CL1 de Cortical Labs a appris à jouer à Doom, et le premier rack de serveurs biologiques a ouvert à Singapour. Fonctionnement, acteurs (Cortical Labs, FinalSpark), lien avec les datacenters, avantages, limites et questions éthiques.</p>
+              <div class="tags"><span class="tag">Wetware</span><span class="tag">Datacenter</span><span class="tag">Énergie</span><span class="tag">Éthique</span></div>
+              <div class="vdoc-actions">
+                <button class="btn btn-sm" type="button" onclick="openModal('organoide')">Lire</button>
+                <a href="veilles/veille-intelligence-organoide.pdf" download class="btn btn-solid btn-sm">Télécharger le PDF</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 8. RÉSEAU ===== -->
+    <section id="social">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title"><span class="sec-kicker">Réseau professionnel</span>Me retrouver en ligne</h2>
+          <p class="sec-sub">Retrouvez mon profil professionnel et mes projets sur ces plateformes.</p>
+        </div>
+        <div class="social">
+          <a href="https://linkedin.com/in/joshua-bernard-28182138b" target="_blank" rel="noopener" class="scard">
+            <span class="scard-name">LinkedIn</span>
+            <span class="scard-url">Joshua Bernard<br>linkedin.com/in/joshua-bernard-28182138b</span>
+          </a>
+          <a href="https://github.com/Jojo-1008" target="_blank" rel="noopener" class="scard">
+            <span class="scard-name">GitHub</span>
+            <span class="scard-url">Jojo-1008<br>github.com/Jojo-1008</span>
+          </a>
+          <a href="mailto:joshua.bernard.pro@tuta.com" class="scard">
+            <span class="scard-name">Email</span>
+            <span class="scard-url">Adresse mail<br>joshua.bernard.pro@tuta.com</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Joshua Bernard — Portfolio BTS SIO SISR</div>
+  </footer>
+
+  <!-- Fenêtre document (PDF) -->
+  <div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="modal-title">Document</div>
+          <div class="modal-meta" id="modal-meta">Joshua Bernard</div>
+        </div>
+        <button class="modal-close" type="button" aria-label="Fermer" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <iframe id="modal-iframe" src="" title="Document"></iframe>
+        <div class="modal-empty" id="modal-empty" hidden>
+          <div class="modal-empty-title">Documentation en cours de rédaction</div>
+          <p class="muted">La documentation de cette réalisation sera bientôt disponible ici.</p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <div id="modal-note"><strong>Joshua Bernard</strong> · BTS SIO SISR</div>
+        <div class="modal-actions">
+          <a id="modal-tab" href="#" target="_blank" rel="noopener" class="btn btn-sm">Nouvel onglet</a>
+          <a id="modal-dl" href="#" download class="btn btn-solid btn-sm">Télécharger le PDF</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fenêtre image -->
+  <div class="modal-overlay" id="imageModal" onclick="closeImageModalOutside(event)">
+    <div class="modal img-modal" role="dialog" aria-modal="true" aria-labelledby="imageModalTitle">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="imageModalTitle">Aperçu de l’image</div>
+          <div class="modal-meta" id="imageModalMeta">Réalisation</div>
+        </div>
+        <button class="modal-close" type="button" aria-label="Fermer" onclick="closeImageModal()">✕</button>
+      </div>
+      <div class="modal-body"><img id="imageModalImg" src="" alt="Aperçu de la réalisation"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ===== FILTRES DES RÉALISATIONS ===== */
+    const cards = [...document.querySelectorAll('#mgrid .mcard')];
+    const chips = [...document.querySelectorAll('.chip')];
+    const filters = { ctx: 'all', comp: 'all' };
+    let view = 'cards';
+
+    function matches(card, ctx, comp) {
+      const okCtx = ctx === 'all' || card.dataset.ctx === ctx;
+      const okComp = comp === 'all' || card.dataset.comp.split(' ').includes(comp);
+      return okCtx && okComp;
+    }
+
+    /* ===== TABLEAU DES COMPÉTENCES (construit à partir des fiches) ===== */
+    const COMPS = [
+      ['patrimoine', 'Gérer le patrimoine'],
+      ['incidents', 'Répondre aux incidents'],
+      ['service', 'Mettre à disposition un service'],
+      ['projet', 'Travailler en mode projet'],
+      ['securite', 'Sécuriser les équipements'],
+      ['conformite', 'Protéger les données'],
+      ['certif', 'Certification'],
+    ];
+    const CTX = {
+      pro: ['Pro', 'var(--pro)'], ecole: ['École', 'var(--ecole-swatch)'], perso: ['Perso', 'var(--perso)'],
+      E6: ['E6', 'var(--e6)'], certif: ['Certification', 'var(--certif)'],
+    };
+    const patch = document.getElementById('patch');
+    function buildPatch() {
+      const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      let h = '<table><caption class="sr-only">Compétences mobilisées par réalisation</caption><thead><tr><th class="col-title" scope="col">Réalisation</th>';
+      COMPS.forEach(([, label]) => { h += `<th class="col-comp" scope="col"><span>${label}</span></th>`; });
+      h += '</tr></thead><tbody>';
+      cards.forEach((card, i) => {
+        const [ctxLabel, ctxColor] = CTX[card.dataset.ctx] || [card.dataset.ctx, 'var(--ink)'];
+        const comps = card.dataset.comp.split(' ');
+        const title = esc(card.querySelector('.mcard-title').textContent.trim());
+        h += `<tr data-i="${i}" tabindex="0" style="--c:${ctxColor}"><th scope="row"><span class="patch-title">${title}</span><span class="patch-ctx"><i style="background:${ctxColor}"></i>${ctxLabel}</span></th>`;
+        COMPS.forEach(([key, label]) => {
+          const on = comps.includes(key);
+          h += `<td><span class="port${on ? ' on' : ''}" role="img" aria-label="${label} : ${on ? 'oui' : 'non'}"></span></td>`;
+        });
+        h += '</tr>';
+      });
+      h += '</tbody></table><div class="patch-legend">';
+      Object.values(CTX).forEach(([l, c]) => { h += `<span><i style="background:${c}"></i>${l}</span>`; });
+      h += '<span>Cliquez sur une ligne pour ouvrir le document.</span></div>';
+      patch.innerHTML = h;
+      patch.querySelectorAll('tbody tr').forEach(tr => {
+        const card = cards[+tr.dataset.i];
+        const open = () => openModal(card.dataset.doc);
+        tr.addEventListener('click', open);
+        tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      });
+    }
+    buildPatch();
+    const rows = [...patch.querySelectorAll('tbody tr')];
+
+    function applyFilters() {
+      let visible = 0;
+      cards.forEach((card, i) => {
+        const ok = matches(card, filters.ctx, filters.comp);
+        card.style.display = ok ? '' : 'none';
+        rows[i].style.display = ok ? '' : 'none';
+        visible += ok;
+      });
+      document.getElementById('mgrid-empty').hidden = visible > 0;
+      document.getElementById('mgrid').hidden = view !== 'cards' || visible === 0;
+      patch.hidden = view !== 'table' || visible === 0;
+      document.getElementById('view-count').textContent = visible + (visible > 1 ? ' réalisations affichées' : ' réalisation affichée');
+      chips.forEach(chip => {
+        const f = { ...filters, [chip.dataset.filter]: chip.dataset.val };
+        const n = cards.filter(card => matches(card, f.ctx, f.comp)).length;
+        chip.querySelector('.chip-count').textContent = n;
+        chip.classList.toggle('empty', n === 0);
+      });
+    }
+    chips.forEach(chip => {
+      chip.type = 'button';
+      chip.setAttribute('aria-pressed', chip.classList.contains('on'));
+      chip.insertAdjacentHTML('beforeend', ' <span class="chip-count"></span>');
+      chip.addEventListener('click', () => {
+        filters[chip.dataset.filter] = chip.dataset.val;
+        chips.filter(c => c.dataset.filter === chip.dataset.filter).forEach(c => {
+          c.classList.toggle('on', c === chip);
+          c.setAttribute('aria-pressed', c === chip);
+        });
+        applyFilters();
+      });
+    });
+    document.querySelectorAll('.view-toggle button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        view = btn.dataset.view;
+        document.querySelectorAll('.view-toggle button').forEach(b => b.setAttribute('aria-pressed', b === btn));
+        applyFilters();
+      });
+    });
+    applyFilters();
+
+    /* ===== MENU MOBILE ===== */
+    const nav = document.getElementById('nav');
+    function toggleNav(force) {
+      const open = nav.classList.toggle('open', force);
+      const btn = nav.querySelector('.nav-toggle');
+      btn.setAttribute('aria-expanded', open);
+      btn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    }
+    nav.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => toggleNav(false)));
+
+    /* ===== FENÊTRE PDF ===== */
+    const docs = {
+      cv: { src: 'cv.pdf', title: 'Curriculum Vitae', meta: 'Joshua Bernard · BTS SIO SISR · 2025',
+        note: '<strong>Données personnelles :</strong> Coordonnées présentes pour faciliter la recherche de stage/alternance.' },
+      php2shell: { src: 'veilles/veille-black-october-php2shell.pdf', title: 'Black October : l\'IA et les failles PHP2Shell', meta: 'Veille technologique · Octobre 2026' },
+      organoide: { src: 'veilles/veille-intelligence-organoide.pdf', title: 'L\'intelligence organoïde', meta: 'Veille technologique · Octobre 2026' },
+      tp1: { src: 'documentations/tp1.pdf', title: 'TP1 — Pare-feu pfSense sous VirtualBox', meta: 'Documentation technique · BTS SIO SISR' },
+      tp2: { src: 'documentations/tp2.pdf', title: 'TP2 — DNS et DHCP sous Windows Server 2019', meta: 'Documentation technique · BTS SIO SISR' },
+      tp3: { src: 'documentations/tp3.pdf', title: 'TP3 — Active Directory et clients Windows / Debian', meta: 'Documentation technique · BTS SIO SISR' },
+      secnum: { src: 'certifications/certificat-secnum.pdf', title: 'Attestation SecNumacadémie — ANSSI', meta: 'Certification · Janvier 2026' },
+      synthese: { src: 'tableau-synthese-bts-sio-2026.pdf', title: 'Tableau de synthèse des réalisations professionnelles', meta: 'BTS SIO SISR · Session 2026' },
+      cnil: { src: 'certifications/certificat-cnil.pdf', title: 'Certificat Atelier RGPD — CNIL', meta: 'Certification · 6 modules' },
+    };
+    /* Documentations des réalisations (rédigées sur Notion, exportées en PDF dans documentations/) */
+    [
+      ['schema-reseau', 'Recenser les ressources — Schéma réseau', 'École'],
+      ['wifi-radius', 'Wi-Fi sécurisé avec double authentification (RADIUS)', 'Stage'],
+      ['tickets-assistance', 'Prise en charge de tickets d\'assistance', 'Stage'],
+      ['inventaire', 'Inventaire des outils de l\'entreprise', 'Stage'],
+      ['doc-clonezilla', 'Documentation technique — CloneZilla', 'Stage'],
+      ['preparation-machines', 'Préparation des machines utilisateurs', 'Stage'],
+      ['antivirus-bitdefender', 'Administration de l\'antivirus Bitdefender', 'Stage'],
+      ['profils-utilisateurs', 'Création de profils utilisateurs et administrateurs', 'Stage'],
+      ['presentation-stagiaires', 'Présentation du service IT à des stagiaires', 'Stage'],
+      ['projet-e6', 'Organisation du projet E6 — Dossier pro', 'E6'],
+      ['deploiement-services', 'Déploiement des services E6 / TP', 'École'],
+      ['lab-proxmox', 'Lab personnel — Proxmox VE', 'Perso'],
+    ].forEach(([key, title, ctx]) => {
+      docs[key] = { src: 'documentations/' + key + '.pdf', title, meta: 'Documentation technique · ' + ctx };
+    });
+    /* Sur mobile, les navigateurs affichent mal un PDF intégré : on l'ouvre dans un nouvel onglet */
+    const pdfInline = () => window.matchMedia('(min-width: 801px)').matches && navigator.pdfViewerEnabled !== false;
+    /* Vérifie que le PDF a bien été déposé (sinon : « documentation en cours de rédaction ») */
+    async function docExists(src) {
+      try {
+        const r = await fetch(src, { method: 'HEAD', cache: 'no-store' });
+        return r.ok;
+      } catch (e) {
+        return true; // ouverture en local (file://) : on ne peut pas vérifier
+      }
+    }
+    let lastFocus = null;
+    async function openModal(key) {
+      const d = docs[key];
+      if (!d) return;
+      lastFocus = document.activeElement;
+      const tab = pdfInline() ? null : window.open('', '_blank');
+      const exists = await docExists(d.src);
+      if (tab) {
+        if (exists) {
+          tab.opener = null;
+          tab.location.href = d.src;
+          return;
+        }
+        tab.close();
+      }
+      const iframe = document.getElementById('modal-iframe');
+      iframe.hidden = !exists;
+      iframe.src = exists ? d.src + '#view=FitH' : '';
+      document.getElementById('modal-empty').hidden = exists;
+      document.getElementById('modal-dl').hidden = !exists;
+      document.getElementById('modal-tab').hidden = !exists;
+      document.getElementById('modal-dl').href = d.src;
+      document.getElementById('modal-tab').href = d.src;
+      document.getElementById('modal-title').textContent = d.title;
+      document.getElementById('modal-meta').textContent = d.meta;
+      document.getElementById('modal-note').innerHTML = d.note || '<strong>Joshua Bernard</strong> · BTS SIO SISR';
+      document.getElementById('modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      document.querySelector('#modal .modal-close').focus();
+    }
+    function closeModal() {
+      const m = document.getElementById('modal');
+      if (!m.classList.contains('open')) return;
+      m.classList.remove('open');
+      document.getElementById('modal-iframe').src = '';
+      document.body.style.overflow = '';
+      if (lastFocus) lastFocus.focus();
+    }
+    function closeModalOutside(e) {
+      if (e.target === document.getElementById('modal')) closeModal();
+    }
+
+    /* ===== FENÊTRE IMAGE ===== */
+    function openImage(src, title, meta) {
+      lastFocus = document.activeElement;
+      const img = document.getElementById('imageModalImg');
+      img.src = src;
+      img.alt = title;
+      document.getElementById('imageModalTitle').textContent = title;
+      document.getElementById('imageModalMeta').textContent = meta || 'Réalisation';
+      document.getElementById('imageModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      document.querySelector('#imageModal .modal-close').focus();
+    }
+    function closeImageModal() {
+      const m = document.getElementById('imageModal');
+      if (!m.classList.contains('open')) return;
+      m.classList.remove('open');
+      document.getElementById('imageModalImg').src = '';
+      document.body.style.overflow = '';
+      if (lastFocus) lastFocus.focus();
+    }
+    function closeImageModalOutside(e) {
+      if (e.target === document.getElementById('imageModal')) closeImageModal();
+    }
+
+    /* Clic sur une fiche : ouvre son document */
+    cards.forEach(card => {
+      const title = card.querySelector('.mcard-title').textContent.trim();
+      card.tabIndex = 0;
+      card.setAttribute('aria-label', 'Ouvrir le document : ' + title);
+      card.addEventListener('click', e => {
+        if (!e.target.closest('a, button, details')) openModal(card.dataset.doc);
+      });
+      card.addEventListener('keydown', e => {
+        if (e.target === card && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          openModal(card.dataset.doc);
+        }
+      });
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeImageModal();
+        toggleNav(false);
+      }
+    });
+  </script>
+</body>
+
+</html>
