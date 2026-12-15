@@ -287,8 +287,9 @@
     .ref-block.off li::before, .ref-block.off .bloc { color: var(--dim); }
 
     /* ===== Documents (CV & grille) ===== */
-    .docs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
-    .doc { display: grid; grid-template-columns: 150px 1fr; gap: 1.4rem; padding: 1.25rem; border-left: 4px solid var(--sky); }
+    .docs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+    .doc-preview-wide img { object-position: left top; }
+    .doc { display: grid; grid-template-columns: 120px 1fr; gap: 1.4rem; padding: 1.25rem; border-left: 4px solid var(--sky); }
     .doc-preview { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: #fff; aspect-ratio: 3 / 4; cursor: zoom-in; padding: 0; transition: transform .25s; }
     .doc-preview:hover { transform: rotate(-2deg) scale(1.03); }
     .doc-preview img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
@@ -496,6 +497,7 @@
     @media (max-width: 1080px) {
       .nav-links a { padding: .45rem .4rem; font-size: .86rem; }
       .mgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .docs { grid-template-columns: 1fr; }
       .projet { grid-template-columns: 1fr 1fr; }
       .projet-col:nth-child(2) { border-right: 0; }
       .projet-next { grid-column: 1 / -1; min-height: 180px; border-top: 1px solid var(--line); }
@@ -749,6 +751,19 @@
               <div class="doc-actions">
                 <button onclick="openModal('cv')" type="button" class="btn btn-sm">Aperçu</button>
                 <a href="cv.pdf" target="_blank" rel="noopener" class="btn btn-solid btn-sm">Télécharger</a>
+              </div>
+            </div>
+          </article>
+          <article class="doc">
+            <button class="doc-preview doc-preview-wide" type="button" onclick="openModal('synthese')" aria-label="Aperçu du tableau de synthèse">
+              <img src="apercus/tableau-synthese.png" alt="Aperçu du tableau de synthèse des réalisations professionnelles" loading="lazy">
+            </button>
+            <div>
+              <h3>Tableau de synthèse</h3>
+              <div class="doc-meta">Réalisations professionnelles · BTS SIO SISR · Session 2026 · PDF</div>
+              <div class="doc-actions">
+                <button onclick="openModal('synthese')" type="button" class="btn btn-sm">Aperçu</button>
+                <a href="tableau-synthese-bts-sio-2026.pdf" download class="btn btn-solid btn-sm">Télécharger</a>
               </div>
             </div>
           </article>
@@ -1018,18 +1033,6 @@
               <div class="mcard-comp">Mettre à disposition un service · Gérer le patrimoine</div>
               <div class="tags"><span class="tag">DNS</span><span class="tag">DHCP</span><span class="tag">AD</span><span class="tag">VPN</span></div>
               <div class="mcard-actions"><button class="btn btn-sm" type="button" onclick="openModal('deploiement-services')">Lire la doc</button></div>
-            </div>
-          </article>
-
-          <article class="mcard" data-ctx="ecole" data-comp="projet certif" data-doc="synthese">
-            <div class="media"><img src="apercus/tableau-synthese.png" alt="Aperçu du tableau de synthèse des réalisations professionnelles" loading="lazy"></div>
-            <div class="mcard-body">
-              <div class="mcard-ctx">École</div>
-              <h3 class="mcard-title">Tableau de synthèse</h3>
-              <p class="mcard-desc">Tableau de synthèse des réalisations professionnelles durant le stage.</p>
-              <div class="mcard-comp">Tableau synthétique · Travailler en mode projet</div>
-              <div class="tags"><span class="tag">BTS SIO</span><span class="tag">Tableau</span><span class="tag">Activité</span></div>
-              <div class="mcard-actions"><button class="btn btn-sm" type="button" onclick="openModal('synthese')">Aperçu</button><a href="tableau-synthese-bts-sio-2026.pdf" download class="btn btn-solid btn-sm">Télécharger (PDF)</a></div>
             </div>
           </article>
         </div>
