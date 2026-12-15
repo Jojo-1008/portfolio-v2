@@ -583,6 +583,29 @@
     #hud-pct { color: var(--glow); font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: right; transition: color .8s ease; }
     @media (max-width: 900px), (hover: none) { .hud { display: none; } }
 
+    /* ===== Cinématique d'ouverture (reprise du design « rétro réactif », avec nos trois bandes) ===== */
+    .boot { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; background: var(--bg); cursor: pointer; overflow: hidden; }
+    .boot-bands { position: absolute; inset: -10% -20%; display: grid; grid-template-rows: repeat(3, 1fr); transform: skewY(-8deg); }
+    .boot-bands i { transform: scaleX(0); transform-origin: right; }
+    .boot-bands i:nth-child(1) { background: var(--red); }
+    .boot-bands i:nth-child(2) { background: var(--amber); }
+    .boot-bands i:nth-child(3) { background: var(--teal); }
+    .boot.go .boot-bands i { animation: boot-in .45s cubic-bezier(.7, 0, .2, 1) forwards, boot-out .5s cubic-bezier(.7, 0, .2, 1) forwards; }
+    .boot.go .boot-bands i:nth-child(1) { animation-delay: 0s, .95s; }
+    .boot.go .boot-bands i:nth-child(2) { animation-delay: .07s, 1.02s; }
+    .boot.go .boot-bands i:nth-child(3) { animation-delay: .14s, 1.09s; }
+    @keyframes boot-in { to { transform: scaleX(1); } }
+    @keyframes boot-out { from { transform: scaleX(1); transform-origin: left; } to { transform: scaleX(0); transform-origin: left; } }
+    .boot-box { position: relative; z-index: 2; text-align: center; transition: opacity .2s; }
+    .boot-name { display: block; font: 850 clamp(2rem, 6vw, 3.6rem)/1 var(--display); font-stretch: 125%; text-transform: uppercase; color: var(--ink); }
+    .boot-line { display: flex; justify-content: center; align-items: center; gap: .8rem; margin-top: 1rem; font: 400 .9rem/1 var(--mono); color: var(--slate); }
+    .boot-pct { color: #12161D; background: var(--amber); font-weight: 700; padding: .25rem .45rem; border-radius: 3px; min-width: 3.4em; }
+    .boot-bar { width: min(320px, 70vw); height: 4px; margin: 1rem auto 0; background: var(--line); overflow: hidden; border-radius: 2px; }
+    .boot-bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--red) 0 33.3%, var(--amber) 33.3% 66.6%, var(--teal) 66.6%); }
+    .boot.out { background: transparent; pointer-events: none; }
+    .boot.out .boot-box { opacity: 0; }
+    @media (prefers-reduced-motion: reduce) { .boot { display: none; } }
+
     /* ===== Fenêtres (PDF / image) ===== */
     .modal-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(8, 10, 14, .8); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 1.5rem; }
     .modal-overlay.open { display: flex; }
@@ -667,6 +690,32 @@
 </head>
 
 <body>
+
+  <script>
+    /* Cinématique d'ouverture : une fois par visite (onglet), un clic la passe */
+    (() => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let seen = false;
+      try { seen = sessionStorage.getItem('boot') === '1'; sessionStorage.setItem('boot', '1'); } catch (e) {}
+      window.__bootDelay = 0;
+      if (reduce || seen) return;
+      window.__bootDelay = 1300;
+      const b = document.createElement('div');
+      b.className = 'boot'; b.setAttribute('aria-hidden', 'true');
+      b.innerHTML = '<div class="boot-bands"><i></i><i></i><i></i></div><div class="boot-box"><span class="boot-name">Joshua Bernard</span><div class="boot-line">Chargement du portfolio <span class="boot-pct">0 %</span></div><div class="boot-bar"><span></span></div></div>';
+      document.body.appendChild(b);
+      const pct = b.querySelector('.boot-pct'), bar = b.querySelector('.boot-bar span');
+      let p = 0;
+      const iv = setInterval(() => {
+        p = Math.min(100, p + 7 + Math.random() * 9);
+        pct.textContent = (p | 0) + ' %'; bar.style.width = p + '%';
+        if (p >= 100) clearInterval(iv);
+      }, 55);
+      const end = () => { b.classList.add('go'); setTimeout(() => b.classList.add('out'), 480); setTimeout(() => b.remove(), 1750); };
+      setTimeout(end, 800);
+      b.addEventListener('click', () => { clearInterval(iv); b.remove(); window.__bootDelay = 0; });
+    })();
+  </script>
   <div class="bg" aria-hidden="true"><canvas id="topo"></canvas><div class="bg-glow g1"></div><div class="bg-glow g2"></div><div class="bg-scan"></div></div>
   <div class="hud" aria-hidden="true"><b id="hud-num">01/08</b><span id="hud-name">Accueil</span><span id="hud-pct">0 %</span></div>
 
@@ -1731,7 +1780,7 @@
       document.querySelectorAll('.sec-title').forEach(el => titleObs.observe(el));
       /* Le nom de l'accueil se décode dès l'ouverture de la page */
       const heroName = document.querySelector('.hero-name');
-      if (heroName) setTimeout(() => scramble(heroName, 900), 250);
+      if (heroName) setTimeout(() => scramble(heroName, 900), 250 + (window.__bootDelay || 0));
     }
 
     /* ===== BANDES DE L'ACCUEIL : léger décalage selon la souris ===== */
