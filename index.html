@@ -489,7 +489,26 @@
     .src-name { font-weight: 700; }
     .src-desc { grid-column: 1; color: var(--slate); font-size: .9rem; }
     .src-url { grid-column: 2; grid-row: 1 / span 2; align-self: center; font: 400 .78rem/1.3 var(--mono); color: var(--violet); }
-    .histo-head .sec-sub { margin: -.4rem 0 1.1rem; }
+    /* Historique repliable */
+    .histo-box { margin-top: .5rem; }
+    .histo-summary {
+      list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      padding: 1.2rem 1.5rem; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--violet); border-radius: var(--r);
+      transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s, border-color .3s;
+    }
+    .histo-summary::-webkit-details-marker { display: none; }
+    .histo-summary:hover { transform: translateY(-4px); border-color: var(--violet); box-shadow: 0 0 0 1px var(--violet), 0 0 30px -6px color-mix(in srgb, var(--violet) 50%, transparent); }
+    .histo-summary-title { display: block; font: 850 1.3rem/1.1 var(--display); font-stretch: 115%; text-transform: uppercase; }
+    .histo-summary-meta { display: block; font-size: .9rem; color: var(--slate); margin-top: .3rem; }
+    .histo-summary-action { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; color: var(--violet); white-space: nowrap; }
+    .histo-box .when-open, .histo-box[open] .when-closed { display: none; }
+    .histo-box[open] .when-open { display: inline; }
+    .chev { width: 10px; height: 10px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: rotate(45deg) translateY(-3px); transition: transform .3s; }
+    .histo-box[open] .chev { transform: rotate(-135deg) translateY(-3px); }
+    .histo-content { padding-top: 1.4rem; }
+    .js .histo-box[open] .histo-content { animation: unfold .35s ease-out; }
+    @keyframes unfold { from { opacity: 0; transform: translateY(-8px); } }
+    .histo-content > .sec-sub { margin: 0 0 1.1rem; }
     .histo-filters { margin-bottom: 1.5rem; }
     .histo { padding: .5rem 1.5rem 1rem; }
     .histo-year { font: 850 1.6rem/1 var(--display); font-stretch: 120%; padding: 1.3rem 0 .7rem; border-bottom: 1px solid var(--line); color: var(--violet); }
@@ -1269,10 +1288,16 @@
           </div>
         </div>
 
-        <div class="histo-head">
-          <h3 class="veille-label">Historique des articles</h3>
-          <p class="sec-sub">Tous les articles lus pour mes dossiers, du plus ancien au plus récent : ils montrent comment chaque sujet a évolué.</p>
-        </div>
+        <details class="histo-box">
+          <summary class="histo-summary">
+            <span class="histo-summary-main">
+              <span class="histo-summary-title">Historique des articles</span>
+              <span class="histo-summary-meta">31 articles · de 2022 à 2026</span>
+            </span>
+            <span class="histo-summary-action"><span class="when-closed">Déplier</span><span class="when-open">Replier</span><i class="chev" aria-hidden="true"></i></span>
+          </summary>
+          <div class="histo-content">
+            <p class="sec-sub">Tous les articles lus pour mes dossiers, du plus ancien au plus récent : ils montrent comment chaque sujet a évolué.</p>
         <div class="chips histo-filters" role="group" aria-label="Filtrer l'historique par dossier">
           <button class="chip on" type="button" data-histo="all" aria-pressed="true"><i class="led" aria-hidden="true"></i>Tous <span class="chip-count">31</span></button>
           <button class="chip" type="button" data-histo="b" aria-pressed="false" style="--c:var(--red)"><i class="led" aria-hidden="true"></i>Black October <span class="chip-count">21</span></button>
@@ -1323,6 +1348,8 @@
               <li class="histo-item" data-dossier="b"><span class="histo-date">19/11/2026</span><div class="histo-main"><span class="histo-src">EGO (YouTube)</span><span class="histo-title"><a href="https://www.youtube.com/watch?v=FHG4fO4wxi4" target="_blank" rel="noopener">Les IA d&#x27;OpenAI ont piraté OpenAI. Voilà comment.</a></span></div><span class="histo-tag tag-b">Black October</span></li>
             </ol>
         </div>
+          </div>
+        </details>
       </div>
     </section>
 
