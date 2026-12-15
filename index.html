@@ -205,7 +205,39 @@
 
     /* ===== Accueil ===== */
     .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; align-items: center; min-height: calc(100vh - 64px - 3rem); padding-bottom: 3rem; position: relative; }
-    #net { position: absolute; inset: -3rem -2rem 0; width: calc(100% + 4rem); height: calc(100% + 3rem); z-index: -1; opacity: .9; }
+    /* Fond de l'accueil : trois grandes bandes inclinées, reflet qui les parcourt */
+    #accueil { overflow: hidden; }
+    .hero-bands {
+      --mx: 0px; --my: 0px;
+      position: absolute; z-index: -1; left: 62%; top: 80%; width: 170%; height: 150px;
+      transform: translate(calc(-50% + var(--mx)), calc(-50% + var(--my))) rotate(-16deg);
+      transition: transform .4s ease-out;
+      mask-image: linear-gradient(90deg, transparent 22%, #000 46%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 22%, #000 46%);
+    }
+    .hero-bands i { position: absolute; left: 0; right: 0; display: block; overflow: hidden; }
+    .hero-bands i:nth-child(1) { top: 0; height: 64px; background: var(--red); }
+    .hero-bands i:nth-child(2) { top: 76px; height: 42px; background: var(--amber); }
+    .hero-bands i:nth-child(3) { top: 130px; height: 20px; background: var(--teal); }
+    .hero-bands i::after {
+      content: ''; position: absolute; top: 0; bottom: 0; width: 22%; left: -25%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+      animation: sheen 7s ease-in-out infinite;
+    }
+    .hero-bands i:nth-child(2)::after { animation-delay: .25s; }
+    .hero-bands i:nth-child(3)::after { animation-delay: .5s; }
+    @keyframes sheen { 0%, 55% { left: -25%; } 100% { left: 110%; } }
+    .js .hero-bands i { animation: band-in 1.1s cubic-bezier(.2, .8, .2, 1) both; transform-origin: right; }
+    .js .hero-bands i:nth-child(2) { animation-delay: .12s; }
+    .js .hero-bands i:nth-child(3) { animation-delay: .24s; }
+    @keyframes band-in { from { transform: scaleX(0); } }
+    @media (max-width: 900px) {
+      .hero-bands { left: 50%; top: 74%; width: 260%; height: 96px; }
+      .hero-bands i:nth-child(1) { height: 40px; top: 0; }
+      .hero-bands i:nth-child(2) { height: 26px; top: 48px; }
+      .hero-bands i:nth-child(3) { height: 14px; top: 82px; }
+    }
+
     .hero-main { padding: 1rem 0; }
     .hero-option { font: 700 .95rem/1 var(--mono); color: var(--amber); margin: 0 0 1rem; }
     .hero-name { font-size: clamp(2.6rem, 6.4vw, 5.4rem); font-weight: 850; font-stretch: 125%; line-height: .9; letter-spacing: -0.015em; text-transform: uppercase; }
@@ -220,7 +252,7 @@
     .js .hero-stripes i:nth-child(2) { animation-delay: .15s; }
     .js .hero-stripes i:nth-child(3) { animation-delay: .3s; }
     @keyframes stripe-in { from { transform: skewX(-24deg) scaleX(0); } }
-    .hero-sub { font-size: 1.25rem; max-width: 34ch; margin: 1.6rem 0 2rem; color: var(--slate); }
+    .hero-sub { font-size: 1.25rem; max-width: 34ch; margin: 1.8rem 0 2rem; color: var(--slate); }
     .hero-cta { display: flex; flex-wrap: wrap; gap: .75rem; }
 
     .fiche { background: rgba(26, 32, 42, .88); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: 0 30px 60px -30px rgba(0,0,0,.7); }
@@ -535,7 +567,7 @@
       .modal-overlay { padding: .5rem; }
     }
     @media print {
-      .bg, .topbar, .view-bar, .filters, .modal-overlay, #net { display: none !important; }
+      .bg, .topbar, .view-bar, .filters, .modal-overlay, .hero-bands { display: none !important; }
       body { background: #fff; color: #000; }
     }
   </style>
@@ -568,11 +600,10 @@
     <section id="accueil">
       <div class="wrap">
         <div class="hero">
-          <canvas id="net" aria-hidden="true"></canvas>
+          <div class="hero-bands" id="bands" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="hero-main">
             <p class="hero-option">BTS SIO Option SISR</p>
             <h1 class="hero-name"><span>Joshua</span><span>Bernard</span></h1>
-            <div class="hero-stripes" aria-hidden="true"><i></i><i></i><i></i></div>
             <p class="hero-sub">Je conçois, sécurise et maintiens des infrastructures systèmes &amp; réseaux, avec la cybersécurité en ligne de mire.</p>
             <div class="hero-cta">
               <a href="#realisations" class="btn btn-solid">Voir mes Réalisations</a>
@@ -1451,84 +1482,21 @@
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    /* ===== RÉSEAU ANIMÉ DE L'ACCUEIL (nœuds, liens et paquets) ===== */
+    /* ===== BANDES DE L'ACCUEIL : léger décalage selon la souris ===== */
     {
-      const canvas = document.getElementById('net');
-      const ctx = canvas.getContext('2d');
-      const COLORS = ['#F0533F', '#F5A623', '#22B8A7'];
-      let W = 0, H = 0, nodes = [], packets = [], running = false, visible = true;
-      const LINK = 160;
-      function size() {
-        const r = canvas.getBoundingClientRect();
-        const dpr = Math.min(devicePixelRatio || 1, 2);
-        W = r.width; H = r.height;
-        canvas.width = W * dpr; canvas.height = H * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const n = Math.round(Math.min(46, Math.max(16, W * H / 26000)));
-        nodes = Array.from({ length: n }, () => ({
-          x: Math.random() * W, y: Math.random() * H,
-          vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25,
-          r: Math.random() < .15 ? 3.2 : 1.8,
-        }));
-        packets = [];
+      const bands = document.getElementById('bands');
+      if (!reduceMotion && window.matchMedia('(pointer: fine)').matches) {
+        let raf = 0;
+        addEventListener('pointermove', e => {
+          if (raf) return;
+          raf = requestAnimationFrame(() => {
+            raf = 0;
+            const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+            bands.style.setProperty('--mx', (x * 18).toFixed(1) + 'px');
+            bands.style.setProperty('--my', (y * 12).toFixed(1) + 'px');
+          });
+        }, { passive: true });
       }
-      function links() {
-        const out = [];
-        for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
-          const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
-          const d = Math.hypot(dx, dy);
-          if (d < LINK) out.push([i, j, d]);
-        }
-        return out;
-      }
-      function draw(step) {
-        ctx.clearRect(0, 0, W, H);
-        if (step) nodes.forEach(n => {
-          n.x += n.vx; n.y += n.vy;
-          if (n.x < 0 || n.x > W) n.vx *= -1;
-          if (n.y < 0 || n.y > H) n.vy *= -1;
-        });
-        const ls = links();
-        ctx.lineWidth = 1;
-        ls.forEach(([i, j, d]) => {
-          ctx.strokeStyle = 'rgba(169,179,192,' + (0.22 * (1 - d / LINK)) + ')';
-          ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
-        });
-        nodes.forEach(n => {
-          ctx.fillStyle = n.r > 3 ? '#ECEFF3' : 'rgba(169,179,192,.6)';
-          ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
-        });
-        if (step) {
-          if (ls.length && packets.length < 9 && Math.random() < .06) {
-            const [i, j] = ls[Math.floor(Math.random() * ls.length)];
-            packets.push({ a: i, b: j, t: 0, c: COLORS[Math.floor(Math.random() * 3)] });
-          }
-          packets = packets.filter(p => (p.t += .012) < 1);
-        }
-        packets.forEach(p => {
-          const a = nodes[p.a], b = nodes[p.b];
-          const x = a.x + (b.x - a.x) * p.t, y = a.y + (b.y - a.y) * p.t;
-          ctx.fillStyle = p.c; ctx.shadowColor = p.c; ctx.shadowBlur = 12;
-          ctx.fillRect(x - 3, y - 3, 6, 6);
-          ctx.shadowBlur = 0;
-        });
-      }
-      function loop() {
-        if (!running) return;
-        draw(true);
-        requestAnimationFrame(loop);
-      }
-      function update() {
-        const should = visible && !document.hidden && !reduceMotion;
-        if (should && !running) { running = true; requestAnimationFrame(loop); }
-        if (!should) running = false;
-      }
-      size(); draw(false);
-      const ro = new ResizeObserver(() => { size(); draw(false); });
-      ro.observe(canvas);
-      const heroObs = new IntersectionObserver(en => { visible = en[0].isIntersecting; update(); });
-      heroObs.observe(canvas);
-      document.addEventListener('visibilitychange', update);
     }
 
     /* ===== MENU MOBILE ===== */
