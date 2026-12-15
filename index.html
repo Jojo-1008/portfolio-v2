@@ -257,12 +257,12 @@
     .hero-cta { display: flex; flex-wrap: wrap; gap: .75rem; }
 
     /* Fiche candidat : badge d'accès, tranche ambre verticale, coin coupé */
-    .fiche {
+    .fiche-card {
       display: grid; grid-template-columns: 64px minmax(0, 1fr);
       background: var(--panel); border: 1px solid var(--line);
       clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%);
-      box-shadow: 0 30px 60px -30px rgba(0,0,0,.7);
     }
+    .fiche { filter: drop-shadow(0 22px 30px rgba(0,0,0,.45)); }
     .fiche-spine { background: var(--amber); color: #12161D; display: flex; flex-direction: column; align-items: center; padding: 1.1rem 0; gap: 1.2rem; }
     .fiche-slot { width: 30px; height: 9px; border-radius: 5px; background: var(--bg); box-shadow: inset 0 1px 2px rgba(0,0,0,.5); }
     .fiche-spine-text { writing-mode: vertical-rl; transform: rotate(180deg); font: 800 .95rem/1 var(--display); font-stretch: 115%; letter-spacing: .04em; white-space: nowrap; }
@@ -385,9 +385,8 @@
     .mcard {
       --c: var(--ink);
       display: flex; flex-direction: column; border-top: 4px solid var(--c);
-      cursor: pointer; overflow: hidden; transition: transform .25s, box-shadow .25s, border-color .25s;
+      cursor: pointer; overflow: hidden;
     }
-    .mcard:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 18px 40px -18px var(--c); }
     .mcard[data-ctx="pro"] { --c: var(--sky); }
     .mcard[data-ctx="ecole"] { --c: var(--amber); }
     .mcard[data-ctx="E6"] { --c: var(--violet); }
@@ -521,6 +520,29 @@
     .scard-url { font: 400 .82rem/1.5 var(--mono); color: var(--slate); overflow-wrap: anywhere; }
     footer { padding: 2rem 0 3rem; font: 400 .85rem/1.5 var(--mono); color: var(--dim); border-top: 1px solid var(--line-soft); }
 
+    /* ===== Survol des fenêtres : elles se soulèvent avec un halo de leur couleur ===== */
+    .xp-panel, .projet, .ref-block, .doc, .mcard, .lab-card, .tool, .vdoc, .src-list, .social {
+      --hc: var(--sc);
+      transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s ease, border-color .3s ease;
+    }
+    .mcard { --hc: var(--c); }
+    .vdoc { --hc: var(--v); }
+    .ref-block.option { --hc: var(--sky); }
+    .xp-panel:hover, .projet:hover, .ref-block:hover, .doc:hover, .mcard:hover, .lab-card:hover, .tool:hover, .vdoc:hover, .src-list:hover, .social:hover {
+      transform: translateY(-6px);
+      border-color: var(--hc);
+      box-shadow:
+        0 0 0 1px var(--hc),
+        0 0 32px -4px color-mix(in srgb, var(--hc) 45%, transparent),
+        0 22px 44px -18px color-mix(in srgb, var(--hc) 60%, transparent);
+    }
+    /* La fiche candidat a un coin coupé : son halo suit sa forme */
+    .fiche { transition: transform .3s cubic-bezier(.2, .8, .2, 1), filter .3s ease; }
+    .fiche:hover { transform: translateY(-6px); filter: drop-shadow(0 0 18px color-mix(in srgb, var(--amber) 55%, transparent)) drop-shadow(0 18px 24px rgba(0,0,0,.5)); }
+    @media (prefers-reduced-motion: reduce) {
+      .xp-panel:hover, .projet:hover, .ref-block:hover, .doc:hover, .mcard:hover, .lab-card:hover, .tool:hover, .vdoc:hover, .src-list:hover, .social:hover, .fiche:hover { transform: none; }
+    }
+
     /* ===== Fenêtres (PDF / image) ===== */
     .modal-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(8, 10, 14, .8); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 1.5rem; }
     .modal-overlay.open { display: flex; }
@@ -643,6 +665,7 @@
           </div>
 
           <aside class="fiche" aria-label="Fiche candidat">
+           <div class="fiche-card">
             <div class="fiche-spine" aria-hidden="true">
               <span class="fiche-slot"></span>
               <span class="fiche-spine-text">BTS SIO · Option SISR</span>
@@ -661,6 +684,7 @@
               </dl>
               <a class="fiche-docs" href="#synthese"><span>Documents</span>CV &amp; tableau de synthèse</a>
             </div>
+           </div>
           </aside>
         </div>
 
