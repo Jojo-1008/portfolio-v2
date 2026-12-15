@@ -82,8 +82,9 @@
        Chaque section a sa couleur (--sc) et ses trois bandes (--s1, --s2, --s3). */
     :root {
       --bg: #12161D;
-      --panel: #1A202A;
-      --panel2: #222936;
+      /* Fenêtres légèrement transparentes : le fond animé reste visible à travers, sur toute la page */
+      --panel: rgba(26, 32, 42, .8);
+      --panel2: rgba(34, 41, 54, .86);
       --line: #313A49;
       --line-soft: #283040;
       --ink: #ECEFF3;
@@ -1715,7 +1716,7 @@
         for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
           const X = i * S, Y = j * S;
           let v = field(X / 260, Y / 260, t);
-          if (ex > -9000) { const dx = X - ex, dy = Y - ey; v += .2 * Math.exp(-(dx * dx + dy * dy) / 16200); }
+          if (ex > -9000) { const dx = X - ex, dy = Y - ey; v += .26 * Math.exp(-(dx * dx + dy * dy) / 22000); }
           vals[j * cols + i] = v;
         }
         c.clearRect(0, 0, W, H);
