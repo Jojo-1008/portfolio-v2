@@ -17,7 +17,9 @@
   <meta property="og:title" content="Joshua Bernard — Portfolio BTS SIO SISR" />
   <meta property="og:description"
     content="Systèmes, réseaux et cybersécurité : mes réalisations, certifications et dossiers de veille technologique." />
-  <meta property="og:image" content="apercus/lab-infra.jpg" />
+  <meta property="og:url" content="https://jojo-1008.github.io/portfolio-v2/" />
+  <meta property="og:image" content="https://jojo-1008.github.io/portfolio-v2/apercus/lab-infra.jpg" />
+  <link rel="canonical" href="https://jojo-1008.github.io/portfolio-v2/" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -478,11 +480,11 @@
     .src-list li { border-bottom: 1px solid var(--line-soft); }
     .src-list li:last-child { border-bottom: 0; }
     .src-list li:first-child .src { padding-top: 1.6rem; }
-    .src { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; padding: .85rem 1.1rem; text-decoration: none; transition: background .2s; }
+    .src { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem 1rem; padding: .85rem 1.1rem; text-decoration: none; transition: background .2s; }
     .src:hover { background: var(--panel2); }
     .src-name { font-weight: 700; }
     .src-desc { grid-column: 1; color: var(--slate); font-size: .9rem; }
-    .src-url { grid-column: 2; grid-row: 1 / span 2; align-self: center; font: 400 .78rem/1.3 var(--mono); color: var(--violet); }
+    .src-url { grid-column: 2; grid-row: 1 / span 2; align-self: center; font: 400 .78rem/1.3 var(--mono); color: var(--violet); overflow-wrap: anywhere; max-width: 12rem; text-align: right; }
     /* Historique repliable */
     .histo-box { margin-top: .5rem; }
     .histo-summary {
@@ -606,6 +608,12 @@
     .boot.out { background: transparent; pointer-events: none; }
     .boot.out .boot-box { opacity: 0; }
     @media (prefers-reduced-motion: reduce) { .boot { display: none; } }
+
+    /* Écrans tactiles : pas d'effet de survol « collé » après un appui */
+    @media (hover: none) {
+      .xp-panel:hover, .projet:hover, .ref-block:hover, .doc:hover, .mcard:hover, .lab-card:hover, .tool:hover, .vdoc:hover, .src-list:hover, .social:hover, .fiche:hover, .histo-summary:hover { transform: none; box-shadow: none; filter: none; }
+      .xp-panel:hover::before, .projet:hover::before, .ref-block:hover::before, .doc:hover::before, .mcard:hover::before, .lab-card:hover::before, .tool:hover::before, .vdoc:hover::before, .src-list:hover::before, .social:hover::before, .fiche:hover .fiche-card::before, .histo-summary:hover::before { background-size: 0% 6px, 0% 6px, 0% 6px; }
+    }
 
     /* ===== Fenêtres (PDF / image) ===== */
     .modal-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(8, 10, 14, .8); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 1.5rem; }
