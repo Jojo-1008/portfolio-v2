@@ -358,15 +358,20 @@
     .filters { display: grid; grid-template-columns: 8rem 1fr; gap: .9rem 1rem; align-items: start; margin-bottom: 1.25rem; }
     .filters-label { font: 700 .88rem/1 var(--mono); color: var(--slate); padding-top: .7rem; }
     .chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+    /* Boutons de filtre : interrupteurs à voyant. Le voyant s'allume dans la couleur du bouton (--c) quand il est coché. */
     .chip {
-      display: inline-flex; align-items: center; gap: .45rem; cursor: pointer;
-      font: 400 .95rem/1 var(--body); padding: .55rem .75rem; border-radius: 6px;
-      background: var(--panel); border: 1px solid var(--line); color: var(--ink); transition: border-color .2s, background .2s;
+      --c: var(--sc);
+      display: inline-flex; align-items: center; gap: .6rem; cursor: pointer;
+      font: 400 .95rem/1 var(--body); padding: .6rem .85rem .6rem .7rem; border-radius: var(--r);
+      background: var(--panel); border: 1px solid var(--line); color: var(--ink);
+      transition: border-color .2s, background .2s;
     }
-    .chip:hover { border-color: var(--sc); }
-    .chip.on { background: var(--sc); border-color: var(--sc); color: #12161D; font-weight: 700; }
+    .chip:hover { border-color: color-mix(in srgb, var(--c) 60%, var(--line)); }
+    .chip .led { width: 10px; height: 10px; border-radius: 50%; flex: none; background: #0E1218; border: 1.5px solid var(--line); transition: background .2s, box-shadow .2s, border-color .2s; }
+    .chip.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, var(--panel)); }
+    .chip.on .led { background: var(--c); border-color: var(--c); box-shadow: 0 0 10px var(--c); }
+    .chip[data-val="all"], .chip[data-histo="all"] { --c: var(--ink); }
     .chip.empty { opacity: .4; }
-    .chip .sw { width: 12px; height: 6px; border-radius: 1px; transform: skewX(-24deg); }
     .chip-count { font: 400 .78rem/1 var(--mono); opacity: .75; }
     .filters-help { color: var(--dim); font-size: .9rem; margin: -.4rem 0 1rem; }
 
@@ -863,23 +868,23 @@
         <div class="filters">
           <div class="filters-label" id="lbl-ctx">Contexte</div>
           <div class="chips" role="group" aria-labelledby="lbl-ctx">
-            <button class="chip on" data-filter="ctx" data-val="all">Tout</button>
-            <button class="chip" data-filter="ctx" data-val="pro"><i class="sw" style="background:var(--pro)"></i>Pro</button>
-            <button class="chip" data-filter="ctx" data-val="ecole"><i class="sw" style="background:var(--ecole-swatch)"></i>École</button>
-            <button class="chip" data-filter="ctx" data-val="perso"><i class="sw" style="background:var(--perso)"></i>Perso</button>
-            <button class="chip" data-filter="ctx" data-val="E6"><i class="sw" style="background:var(--e6)"></i>E6</button>
-            <button class="chip" data-filter="ctx" data-val="certif"><i class="sw" style="background:var(--certif)"></i>Certifications</button>
+            <button class="chip on" data-filter="ctx" data-val="all"><i class="led" aria-hidden="true"></i>Tout</button>
+            <button class="chip" data-filter="ctx" data-val="pro" style="--c:var(--sky)"><i class="led" aria-hidden="true"></i>Pro</button>
+            <button class="chip" data-filter="ctx" data-val="ecole" style="--c:var(--amber)"><i class="led" aria-hidden="true"></i>École</button>
+            <button class="chip" data-filter="ctx" data-val="perso" style="--c:var(--green)"><i class="led" aria-hidden="true"></i>Perso</button>
+            <button class="chip" data-filter="ctx" data-val="E6" style="--c:var(--violet)"><i class="led" aria-hidden="true"></i>E6</button>
+            <button class="chip" data-filter="ctx" data-val="certif" style="--c:var(--red)"><i class="led" aria-hidden="true"></i>Certifications</button>
           </div>
           <div class="filters-label" id="lbl-comp">Compétences</div>
           <div class="chips" role="group" aria-labelledby="lbl-comp">
-            <button class="chip on" data-filter="comp" data-val="all">Toutes</button>
-            <button class="chip" data-filter="comp" data-val="patrimoine">Gérer le patrimoine</button>
-            <button class="chip" data-filter="comp" data-val="incidents">Répondre aux incidents</button>
-            <button class="chip" data-filter="comp" data-val="service">Mettre à disposition un service</button>
-            <button class="chip" data-filter="comp" data-val="projet">Travailler en mode projet</button>
-            <button class="chip" data-filter="comp" data-val="securite">Sécuriser les équipements</button>
-            <button class="chip" data-filter="comp" data-val="conformite">Protéger les données</button>
-            <button class="chip" data-filter="comp" data-val="certif">Certification</button>
+            <button class="chip on" data-filter="comp" data-val="all"><i class="led" aria-hidden="true"></i>Toutes</button>
+            <button class="chip" data-filter="comp" data-val="patrimoine"><i class="led" aria-hidden="true"></i>Gérer le patrimoine</button>
+            <button class="chip" data-filter="comp" data-val="incidents"><i class="led" aria-hidden="true"></i>Répondre aux incidents</button>
+            <button class="chip" data-filter="comp" data-val="service"><i class="led" aria-hidden="true"></i>Mettre à disposition un service</button>
+            <button class="chip" data-filter="comp" data-val="projet"><i class="led" aria-hidden="true"></i>Travailler en mode projet</button>
+            <button class="chip" data-filter="comp" data-val="securite"><i class="led" aria-hidden="true"></i>Sécuriser les équipements</button>
+            <button class="chip" data-filter="comp" data-val="conformite"><i class="led" aria-hidden="true"></i>Protéger les données</button>
+            <button class="chip" data-filter="comp" data-val="certif"><i class="led" aria-hidden="true"></i>Certification</button>
           </div>
         </div>
 
@@ -1245,9 +1250,9 @@
           <p class="sec-sub">Tous les articles lus pour mes dossiers, du plus ancien au plus récent : ils montrent comment chaque sujet a évolué.</p>
         </div>
         <div class="chips histo-filters" role="group" aria-label="Filtrer l'historique par dossier">
-          <button class="chip on" type="button" data-histo="all" aria-pressed="true">Tous <span class="chip-count">31</span></button>
-          <button class="chip" type="button" data-histo="b" aria-pressed="false"><i class="sw" style="background:var(--certif)"></i>Black October <span class="chip-count">21</span></button>
-          <button class="chip" type="button" data-histo="o" aria-pressed="false"><i class="sw" style="background:var(--pro)"></i>Intelligence organoïde <span class="chip-count">10</span></button>
+          <button class="chip on" type="button" data-histo="all" aria-pressed="true"><i class="led" aria-hidden="true"></i>Tous <span class="chip-count">31</span></button>
+          <button class="chip" type="button" data-histo="b" aria-pressed="false" style="--c:var(--red)"><i class="led" aria-hidden="true"></i>Black October <span class="chip-count">21</span></button>
+          <button class="chip" type="button" data-histo="o" aria-pressed="false" style="--c:var(--sky)"><i class="led" aria-hidden="true"></i>Intelligence organoïde <span class="chip-count">10</span></button>
         </div>
         <div class="histo">
             <h4 class="histo-year" data-year="2022">2022</h4>
