@@ -199,8 +199,6 @@
     section + section { border-top: 1px solid var(--line-soft); }
     section#accueil { padding-top: 3rem; }
     .sec-head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 2rem 3rem; align-items: end; margin-bottom: 3rem; }
-    .sec-path { display: block; font: 400 .9rem/1 var(--mono); color: var(--sc); margin-bottom: .8rem; }
-    .sec-path::before { content: '$ cd '; color: var(--dim); }
     .sec-title { font-size: clamp(1.9rem, 3.7vw, 3rem); overflow-wrap: anywhere; font-weight: 800; font-stretch: 118%; letter-spacing: -0.01em; text-transform: uppercase; line-height: 1; }
     .sec-kicker { display: block; font: 400 .95rem/1.3 var(--mono); color: var(--slate); margin-bottom: .7rem; text-transform: none; letter-spacing: 0; }
     .sec-sub { color: var(--slate); max-width: 58ch; margin: 0; }
@@ -209,10 +207,6 @@
     .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; align-items: center; min-height: calc(100vh - 64px - 3rem); padding-bottom: 3rem; position: relative; }
     #net { position: absolute; inset: -3rem -2rem 0; width: calc(100% + 4rem); height: calc(100% + 3rem); z-index: -1; opacity: .9; }
     .hero-main { padding: 1rem 0; }
-    .term { font: 400 .95rem/1.4 var(--mono); color: var(--slate); margin: 0 0 1.4rem; min-height: 1.4em; }
-    .term .prompt { color: var(--teal); }
-    .term .cursor { display: inline-block; width: .6em; height: 1.05em; background: var(--amber); vertical-align: -.15em; margin-left: .15em; animation: blink 1s steps(1) infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
     .hero-option { font: 700 .95rem/1 var(--mono); color: var(--amber); margin: 0 0 1rem; }
     .hero-name { font-size: clamp(2.6rem, 6.4vw, 5.4rem); font-weight: 850; font-stretch: 125%; line-height: .9; letter-spacing: -0.015em; text-transform: uppercase; }
     .hero-name span { display: block; }
@@ -283,14 +277,15 @@
     .ref-block .bloc { font: 400 .85rem/1 var(--mono); color: var(--teal); display: block; margin: .45rem 0 1rem; }
     .ref-block ul { margin: 0; padding: 0; list-style: none; }
     .ref-block li { padding: .65rem 0 .65rem 1.6rem; border-top: 1px solid var(--line-soft); position: relative; font-size: 1.02rem; }
-    .ref-block li::before { content: '>'; position: absolute; left: 0; top: .62rem; font: 700 .95rem/1.55 var(--mono); color: var(--teal); }
+    .ref-block li::before { content: ''; position: absolute; left: 0; top: 1.1rem; width: 12px; height: 6px; transform: skewX(-24deg); background: var(--teal); }
     .ref-group { margin: 2.5rem 0 1rem; font: 700 .95rem/1 var(--mono); color: var(--slate); }
-    .ref-group::before { content: '// '; color: var(--dim); }
     .ref-block.option { border-color: var(--line); border-top-color: var(--sky); background: linear-gradient(180deg, rgba(76,155,232,.12), transparent 60%), var(--panel); }
-    .ref-block.option li::before, .ref-block.option .bloc { color: var(--sky); }
+    .ref-block.option .bloc { color: var(--sky); }
+    .ref-block.option li::before { background: var(--sky); }
     .ref-option-flag { float: right; font: 700 .78rem/1 var(--mono); color: #12161D; background: var(--sky); padding: .3rem .45rem; border-radius: 3px; }
     .ref-block.off { background: transparent; border-style: dashed; border-top: 1px dashed var(--line); color: var(--dim); }
-    .ref-block.off li::before, .ref-block.off .bloc { color: var(--dim); }
+    .ref-block.off .bloc { color: var(--dim); }
+    .ref-block.off li::before { background: var(--line); }
 
     /* ===== Documents (CV & grille) ===== */
     .docs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
@@ -321,7 +316,6 @@
 
     .view-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 1rem 0; margin-bottom: 1.5rem; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
     .view-count { font: 400 .9rem/1 var(--mono); color: var(--slate); margin: 0; }
-    .view-count::before { content: '> '; color: var(--red); }
     .view-toggle { display: inline-flex; border: 1.5px solid var(--line); border-radius: var(--r); overflow: hidden; }
     .view-toggle button { font: 700 .92rem/1 var(--body); padding: .65rem 1rem; border: 0; background: var(--panel); color: var(--slate); cursor: pointer; }
     .view-toggle button[aria-pressed="true"] { background: var(--red); color: #12161D; }
@@ -400,7 +394,6 @@
 
     /* ===== Veille ===== */
     .veille-label { font: 700 .95rem/1 var(--mono); color: var(--violet); margin: 0 0 1rem; }
-    .veille-label::before { content: '// '; color: var(--dim); }
     .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-bottom: 3.5rem; }
     .tool { padding: 1.5rem 1.6rem; border-left: 4px solid var(--violet); }
     .tool h4 { font-size: 1.25rem; font-weight: 800; font-stretch: 108%; text-transform: uppercase; margin-bottom: .6rem; }
@@ -484,7 +477,6 @@
     .modal-body iframe { border: 0; width: 100%; height: 100%; background: #0E1218; }
     .modal-empty { margin: auto; text-align: center; padding: 2rem; max-width: 40ch; }
     .modal-empty-title { font: 800 1.3rem/1.15 var(--display); font-stretch: 108%; text-transform: uppercase; margin-bottom: .6rem; }
-    .modal-empty-title::before { content: '[ en cours ]'; display: block; font: 700 .8rem/1 var(--mono); color: var(--amber); margin-bottom: .8rem; }
     .modal-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: .85rem 1.25rem; border-top: 1px solid var(--line); font-size: .9rem; color: var(--slate); background: var(--panel2); }
     .modal-foot strong { color: var(--ink); }
     .modal-actions { display: flex; gap: .5rem; }
@@ -578,7 +570,6 @@
         <div class="hero">
           <canvas id="net" aria-hidden="true"></canvas>
           <div class="hero-main">
-            <p class="term" aria-hidden="true"><span class="prompt">joshua@bts-sio:~$</span> <span id="term-text">whoami</span><span class="cursor"></span></p>
             <p class="hero-option">BTS SIO Option SISR</p>
             <h1 class="hero-name"><span>Joshua</span><span>Bernard</span></h1>
             <div class="hero-stripes" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -639,7 +630,6 @@
         <div class="sec-head reveal">
           <div>
             <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
-            <span class="sec-path" aria-hidden="true">~/projet-pro</span>
             <h2 class="sec-title"><span class="sec-kicker">Objectif de carrière</span>Mon Projet Professionnel</h2>
           </div>
           <p class="sec-sub">Ma trajectoire, mes ambitions et comment mes certifications s'inscrivent dans mon parcours vers la cybersécurité.</p>
@@ -683,7 +673,6 @@
         <div class="sec-head reveal">
           <div>
             <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
-            <span class="sec-path" aria-hidden="true">~/referentiel</span>
             <h2 class="sec-title"><span class="sec-kicker">Critères officiels SIEC</span>Référentiel BTS SIO</h2>
           </div>
           <p class="sec-sub">Les compétences ci-dessous sont celles que j’ai réellement mises en pratique dans mes réalisations, selon le contexte professionnel, scolaire et personnel.</p>
@@ -742,7 +731,6 @@
         <div class="sec-head reveal">
           <div>
             <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
-            <span class="sec-path" aria-hidden="true">~/cv-synthese</span>
             <h2 class="sec-title"><span class="sec-kicker">Documents officiels</span>CV &amp; Grille de notation</h2>
           </div>
         </div>
@@ -795,7 +783,6 @@
         <div class="sec-head reveal">
           <div>
             <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
-            <span class="sec-path" aria-hidden="true">~/realisations</span>
             <h2 class="sec-title">Réalisations</h2>
           </div>
           <p class="sec-sub">Missions et projets réalisés en stage, en cours et à titre personnel. Les cartes ci-dessous sont classées par contexte puis par compétences BTS SIO mobilisées.</p>
@@ -1054,7 +1041,6 @@
         <div class="sec-head reveal">
           <div>
             <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
-            <span class="sec-path" aria-hidden="true">~/lab</span>
             <h2 class="sec-title"><span class="sec-kicker">Environnement personnel</span>Lab Personnel</h2>
           </div>
           <p class="sec-sub">Environnement de test, d'apprentissage et d'expérimentation personnel : un serveur Proxmox VE pour héberger des machines virtuelles en continu, et VirtualBox pour les maquettes de TP.</p>
@@ -1093,7 +1079,6 @@
         <div class="sec-head reveal">
           <div>
             <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
-            <span class="sec-path" aria-hidden="true">~/veille</span>
             <h2 class="sec-title">Veille Technologique</h2>
           </div>
           <p class="sec-sub">Comment je reste à jour sur les dernières menaces, vulnérabilités et technologies : une collecte automatique (push) avec Feedly et Google Alertes, complétée par des recherches ciblées (pull) sur des sources vérifiées.</p>
@@ -1246,7 +1231,6 @@
         <div class="sec-head reveal">
           <div>
             <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
-            <span class="sec-path" aria-hidden="true">~/reseau</span>
             <h2 class="sec-title"><span class="sec-kicker">Réseau professionnel</span>Me retrouver en ligne</h2>
           </div>
           <p class="sec-sub">Retrouvez mon profil professionnel et mes projets sur ces plateformes.</p>
@@ -1466,26 +1450,6 @@
     };
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-
-    /* ===== TERMINAL DE L'ACCUEIL ===== */
-    const termText = document.getElementById('term-text');
-    const commands = ['whoami', 'cat projet-pro.txt', 'ls ~/realisations', 'tail -f veille.log'];
-    if (!reduceMotion) {
-      let ci = 0, pos = commands[0].length, deleting = true;
-      const tick = () => {
-        const cmd = commands[ci];
-        if (deleting) {
-          pos--;
-          if (pos <= 0) { deleting = false; ci = (ci + 1) % commands.length; }
-        } else {
-          pos++;
-          if (pos >= commands[ci].length) { deleting = true; termText.textContent = commands[ci]; return setTimeout(tick, 2200); }
-        }
-        termText.textContent = commands[ci].slice(0, Math.max(pos, 0));
-        setTimeout(tick, deleting ? 40 : 85);
-      };
-      setTimeout(tick, 2200);
-    }
 
     /* ===== RÉSEAU ANIMÉ DE L'ACCUEIL (nœuds, liens et paquets) ===== */
     {
