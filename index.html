@@ -255,18 +255,30 @@
     .hero-sub { font-size: 1.25rem; max-width: 34ch; margin: 1.8rem 0 2rem; color: var(--slate); }
     .hero-cta { display: flex; flex-wrap: wrap; gap: .75rem; }
 
-    .fiche { background: rgba(26, 32, 42, .88); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: 0 30px 60px -30px rgba(0,0,0,.7); }
-    .fiche-head { display: flex; justify-content: space-between; align-items: center; padding: .85rem 1.1rem; border-bottom: 1px solid var(--line); font: 700 .9rem/1 var(--mono); color: var(--slate); background: var(--panel2); }
-    .fiche-head::before { content: '●  ●  ●'; color: var(--dim); font-size: .7rem; letter-spacing: -.1em; margin-right: auto; padding-right: 1rem; }
-    .fiche-ports { display: inline-flex; gap: 4px; margin-left: 1rem; }
-    .fiche-ports i { width: 14px; height: 6px; border-radius: 1px; display: block; transform: skewX(-24deg); }
-    .fiche dl { margin: 0; }
-    .fiche-row { display: grid; grid-template-columns: 9rem 1fr; border-bottom: 1px solid var(--line-soft); }
-    .fiche-row:last-child { border-bottom: 0; }
-    .fiche dt { padding: .8rem 1.1rem; color: var(--dim); font: 400 .85rem/1.5 var(--mono); }
-    .fiche dd { margin: 0; padding: .8rem 1.1rem; font-weight: 700; font-size: 1rem; line-height: 1.35; }
-    .fiche dd small { display: block; font-weight: 400; color: var(--slate); font-size: .9rem; }
-    .fiche dd a { color: var(--amber); text-underline-offset: 3px; }
+    /* Fiche candidat : badge d'accès, tranche ambre verticale, coin coupé */
+    .fiche {
+      display: grid; grid-template-columns: 64px minmax(0, 1fr);
+      background: var(--panel); border: 1px solid var(--line);
+      clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%);
+      box-shadow: 0 30px 60px -30px rgba(0,0,0,.7);
+    }
+    .fiche-spine { background: var(--amber); color: #12161D; display: flex; flex-direction: column; align-items: center; padding: 1.1rem 0; gap: 1.2rem; }
+    .fiche-slot { width: 30px; height: 9px; border-radius: 5px; background: var(--bg); box-shadow: inset 0 1px 2px rgba(0,0,0,.5); }
+    .fiche-spine-text { writing-mode: vertical-rl; transform: rotate(180deg); font: 800 .95rem/1 var(--display); font-stretch: 115%; letter-spacing: .04em; white-space: nowrap; }
+    .fiche-body { display: flex; flex-direction: column; min-width: 0; }
+    .fiche-top { padding: 1.3rem 1.5rem 1.1rem; border-bottom: 1px solid var(--line); }
+    .fiche-label { display: block; font-size: .9rem; color: var(--slate); }
+    .fiche-code { display: block; font: 850 3.4rem/1 var(--display); font-stretch: 125%; letter-spacing: -.01em; margin: .35rem 0 .3rem; color: var(--ink); }
+    .fiche-school { display: block; font-size: .95rem; color: var(--amber); font-weight: 700; }
+    .fiche-grid { display: grid; grid-template-columns: 1fr 1fr; margin: 0; }
+    .fiche-cell { padding: 1rem 1.5rem; border-bottom: 1px solid var(--line-soft); }
+    .fiche-cell:nth-child(odd) { border-right: 1px solid var(--line-soft); }
+    .fiche-cell dt { font-size: .85rem; color: var(--dim); margin-bottom: .3rem; }
+    .fiche-cell dd { margin: 0; font-weight: 700; font-size: 1rem; line-height: 1.3; }
+    .fiche-cell dd small { display: block; font-weight: 400; color: var(--slate); font-size: .88rem; margin-top: .2rem; }
+    .fiche-docs { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.5rem; text-decoration: none; font-weight: 700; color: var(--amber); transition: background .2s; }
+    .fiche-docs span { font-weight: 400; font-size: .85rem; color: var(--dim); }
+    .fiche-docs:hover { background: var(--panel2); }
 
     .about { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 3rem; margin-top: 2rem; padding-top: 3.5rem; border-top: 1px solid var(--line-soft); }
     .about-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r); border: 1px solid var(--line); }
@@ -558,7 +570,9 @@
       .filters { grid-template-columns: 1fr; gap: .5rem; }
       .filters-label { padding-top: .6rem; }
       .doc { grid-template-columns: 100px 1fr; gap: 1rem; }
-      .fiche-row { grid-template-columns: 7.5rem 1fr; }
+      .fiche-grid { grid-template-columns: 1fr; }
+      .fiche-cell:nth-child(odd) { border-right: 0; }
+      .fiche-code { font-size: 2.6rem; }
       .xp li { grid-template-columns: 1fr; }
       .xp-period { text-align: left; }
       .histo { padding: .25rem 1rem .75rem; }
@@ -612,17 +626,24 @@
           </div>
 
           <aside class="fiche" aria-label="Fiche candidat">
-            <div class="fiche-head">
-              Fiche candidat
-              <span class="fiche-ports" aria-hidden="true"><i style="background:var(--pro)"></i><i style="background:var(--ecole-swatch)"></i><i style="background:var(--perso)"></i><i style="background:var(--e6)"></i><i style="background:var(--certif)"></i></span>
+            <div class="fiche-spine" aria-hidden="true">
+              <span class="fiche-slot"></span>
+              <span class="fiche-spine-text">BTS SIO · Option SISR</span>
             </div>
-            <dl>
-              <div class="fiche-row"><dt>Formation</dt><dd>BTS SIO option SISR<small>IPSSI SQY · 2 ans de formation</small></dd></div>
-              <div class="fiche-row"><dt>Stage</dt><dd>Prescom<small>Technicien informatique · Avr. 2026 — Juin 2026</small></dd></div>
-              <div class="fiche-row"><dt>Objectif</dt><dd>Administrateur Systèmes &amp; Réseaux<small>Puis Analyste SOC / SecOps</small></dd></div>
-              <div class="fiche-row"><dt>Certifications</dt><dd>SecNumacadémie — ANSSI<small>Atelier RGPD — CNIL</small></dd></div>
-              <div class="fiche-row"><dt>Documents</dt><dd><a href="#synthese">CV &amp; tableau de synthèse</a></dd></div>
-            </dl>
+            <div class="fiche-body">
+              <div class="fiche-top">
+                <span class="fiche-label">Fiche candidat</span>
+                <span class="fiche-code">SISR</span>
+                <span class="fiche-school">IPSSI SQY · 2 ans de formation</span>
+              </div>
+              <dl class="fiche-grid">
+                <div class="fiche-cell"><dt>Stage</dt><dd>Prescom<small>Technicien informatique · Avr. 2026 — Juin 2026</small></dd></div>
+                <div class="fiche-cell"><dt>Objectif</dt><dd>Administrateur Systèmes &amp; Réseaux<small>Puis Analyste SOC / SecOps</small></dd></div>
+                <div class="fiche-cell"><dt>Certifications</dt><dd>SecNumacadémie — ANSSI<small>Atelier RGPD — CNIL</small></dd></div>
+                <div class="fiche-cell"><dt>Formation</dt><dd>BTS SIO option SISR<small>IPSSI SQY</small></dd></div>
+              </dl>
+              <a class="fiche-docs" href="#synthese"><span>Documents</span>CV &amp; tableau de synthèse</a>
+            </div>
           </aside>
         </div>
 
